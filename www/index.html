@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html data-src-ver="f50c78d0" lang="zh-CN" data-inspector-id="html:f50c78d0:0">
+<head data-inspector-id="html:f50c78d0:1"><base href="/app/app_17kd289unff/"><script src="https://lf3-short.ibytedapm.com/slardar/fe/sdk-web/browser.cn.js" crossorigin="anonymous"></script><script>if(window.Slardar){Slardar("context.merge",{app_id:"app_17kd289unff",user_id:"",tenant_id:"3682181122",app_type:"9",arch_type:"4"});Slardar("init",{bid:"flow_web",env:"cn-release-production-samantha"});Slardar("start")}</script><script>(function(e,t){e.LogAnalyticsObject=t;if(!e[t]){function c(){c.q.push(arguments)}c.q=[];e[t]=c}e[t].l=+new Date})(window,"collectEvent");var s=document.createElement("script");s.src="https://lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/collect.js";s.crossOrigin="anonymous";s.async=true;s.onerror=function(){console.warn("Failed to load Tea script")};document.head.appendChild(s)</script><script>window.appId="app_17kd289unff";window.userId="";window.tenantId="3682181122";window.csrfToken="";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";window.__miaodaCommentIframeOrigin__="https://comment.doubao.link";globalThis.CLIENT_BASE_PATH="/app/app_17kd289unff";globalThis.ENVIRONMENT="online"</script><script>"use strict";var MiaodaRuntime=(()=>{var Ne=Object.create;var M=Object.defineProperty;var Fe=Object.getOwnPropertyDescriptor;var He=Object.getOwnPropertyNames;var xe=Object.getPrototypeOf,Oe=Object.prototype.hasOwnProperty;var D=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),G=(t,e)=>{for(var o in e)M(t,o,{get:e[o],enumerable:!0})},Q=(t,e,o,h)=>{if(e&&typeof e=="object"||typeof e=="function")for(let l of He(e))!Oe.call(t,l)&&l!==o&&M(t,l,{get:()=>e[l],enumerable:!(h=Fe(e,l))||h.enumerable});return t};var Z=(t,e,o)=>(o=t!=null?Ne(xe(t)):{},Q(e||!t||!t.__esModule?M(o,"default",{value:t,enumerable:!0}):o,t)),De=t=>Q(M({},"__esModule",{value:!0}),t);var ee=D((Y,B)=>{"use strict";(function(t){"use strict";function e(n,m){var r=(n&65535)+(m&65535),I=(n>>16)+(m>>16)+(r>>16);return I<<16|r&65535}function o(n,m){return n<<m|n>>>32-m}function h(n,m,r,I,k,S){return e(o(e(e(m,n),e(I,S)),k),r)}function l(n,m,r,I,k,S,E){return h(m&r|~m&I,n,m,k,S,E)}function p(n,m,r,I,k,S,E){return h(m&I|r&~I,n,m,k,S,E)}function f(n,m,r,I,k,S,E){return h(m^r^I,n,m,k,S,E)}function g(n,m,r,I,k,S,E){return h(r^(m|~I),n,m,k,S,E)}function v(n,m){n[m>>5]|=128<<m%32,n[(m+64>>>9<<4)+14]=m;var r,I,k,S,E,c=1732584193,s=-271733879,d=-1732584194,a=271733878;for(r=0;r<n.length;r+=16)I=c,k=s,S=d,E=a,c=l(c,s,d,a,n[r],7,-680876936),a=l(a,c,s,d,n[r+1],12,-389564586),d=l(d,a,c,s,n[r+2],17,606105819),s=l(s,d,a,c,n[r+3],22,-1044525330),c=l(c,s,d,a,n[r+4],7,-176418897),a=l(a,c,s,d,n[r+5],12,1200080426),d=l(d,a,c,s,n[r+6],17,-1473231341),s=l(s,d,a,c,n[r+7],22,-45705983),c=l(c,s,d,a,n[r+8],7,1770035416),a=l(a,c,s,d,n[r+9],12,-1958414417),d=l(d,a,c,s,n[r+10],17,-42063),s=l(s,d,a,c,n[r+11],22,-1990404162),c=l(c,s,d,a,n[r+12],7,1804603682),a=l(a,c,s,d,n[r+13],12,-40341101),d=l(d,a,c,s,n[r+14],17,-1502002290),s=l(s,d,a,c,n[r+15],22,1236535329),c=p(c,s,d,a,n[r+1],5,-165796510),a=p(a,c,s,d,n[r+6],9,-1069501632),d=p(d,a,c,s,n[r+11],14,643717713),s=p(s,d,a,c,n[r],20,-373897302),c=p(c,s,d,a,n[r+5],5,-701558691),a=p(a,c,s,d,n[r+10],9,38016083),d=p(d,a,c,s,n[r+15],14,-660478335),s=p(s,d,a,c,n[r+4],20,-405537848),c=p(c,s,d,a,n[r+9],5,568446438),a=p(a,c,s,d,n[r+14],9,-1019803690),d=p(d,a,c,s,n[r+3],14,-187363961),s=p(s,d,a,c,n[r+8],20,1163531501),c=p(c,s,d,a,n[r+13],5,-1444681467),a=p(a,c,s,d,n[r+2],9,-51403784),d=p(d,a,c,s,n[r+7],14,1735328473),s=p(s,d,a,c,n[r+12],20,-1926607734),c=f(c,s,d,a,n[r+5],4,-378558),a=f(a,c,s,d,n[r+8],11,-2022574463),d=f(d,a,c,s,n[r+11],16,1839030562),s=f(s,d,a,c,n[r+14],23,-35309556),c=f(c,s,d,a,n[r+1],4,-1530992060),a=f(a,c,s,d,n[r+4],11,1272893353),d=f(d,a,c,s,n[r+7],16,-155497632),s=f(s,d,a,c,n[r+10],23,-1094730640),c=f(c,s,d,a,n[r+13],4,681279174),a=f(a,c,s,d,n[r],11,-358537222),d=f(d,a,c,s,n[r+3],16,-722521979),s=f(s,d,a,c,n[r+6],23,76029189),c=f(c,s,d,a,n[r+9],4,-640364487),a=f(a,c,s,d,n[r+12],11,-421815835),d=f(d,a,c,s,n[r+15],16,530742520),s=f(s,d,a,c,n[r+2],23,-995338651),c=g(c,s,d,a,n[r],6,-198630844),a=g(a,c,s,d,n[r+7],10,1126891415),d=g(d,a,c,s,n[r+14],15,-1416354905),s=g(s,d,a,c,n[r+5],21,-57434055),c=g(c,s,d,a,n[r+12],6,1700485571),a=g(a,c,s,d,n[r+3],10,-1894986606),d=g(d,a,c,s,n[r+10],15,-1051523),s=g(s,d,a,c,n[r+1],21,-2054922799),c=g(c,s,d,a,n[r+8],6,1873313359),a=g(a,c,s,d,n[r+15],10,-30611744),d=g(d,a,c,s,n[r+6],15,-1560198380),s=g(s,d,a,c,n[r+13],21,1309151649),c=g(c,s,d,a,n[r+4],6,-145523070),a=g(a,c,s,d,n[r+11],10,-1120210379),d=g(d,a,c,s,n[r+2],15,718787259),s=g(s,d,a,c,n[r+9],21,-343485551),c=e(c,I),s=e(s,k),d=e(d,S),a=e(a,E);return[c,s,d,a]}function L(n){var m,r="",I=n.length*32;for(m=0;m<I;m+=8)r+=String.fromCharCode(n[m>>5]>>>m%32&255);return r}function w(n){var m,r=[];for(r[(n.length>>2)-1]=void 0,m=0;m<r.length;m+=1)r[m]=0;var I=n.length*8;for(m=0;m<I;m+=8)r[m>>5]|=(n.charCodeAt(m/8)&255)<<m%32;return r}function C(n){return L(v(w(n),n.length*8))}function T(n,m){var r,I=w(n),k=[],S=[],E;for(k[15]=S[15]=void 0,I.length>16&&(I=v(I,n.length*8)),r=0;r<16;r+=1)k[r]=I[r]^909522486,S[r]=I[r]^1549556828;return E=v(k.concat(w(m)),512+m.length*8),L(v(S.concat(E),640))}function _(n){var m="0123456789abcdef",r="",I,k;for(k=0;k<n.length;k+=1)I=n.charCodeAt(k),r+=m.charAt(I>>>4&15)+m.charAt(I&15);return r}function R(n){return unescape(encodeURIComponent(n))}function i(n){return C(R(n))}function u(n){return _(i(n))}function b(n,m){return T(R(n),R(m))}function y(n,m){return _(b(n,m))}function P(n,m,r){return m?r?b(m,n):y(m,n):r?i(n):u(n)}typeof define=="function"&&define.amd?define(function(){return P}):typeof B=="object"&&B.exports?B.exports=P:t.md5=P})(Y)});var ne=D((N,te)=>{"use strict";(function(t,e){typeof N=="object"?te.exports=N=e():typeof define=="function"&&define.amd?define([],e):t.CryptoJS=e()})(N,function(){var t=t||(function(e,o){var h=Object.create||(function(){function i(){}return function(u){var b;return i.prototype=u,b=new i,i.prototype=null,b}})(),l={},p=l.lib={},f=p.Base=(function(){return{extend:function(i){var u=h(this);return i&&u.mixIn(i),(!u.hasOwnProperty("init")||this.init===u.init)&&(u.init=function(){u.$super.init.apply(this,arguments)}),u.init.prototype=u,u.$super=this,u},create:function(){var i=this.extend();return i.init.apply(i,arguments),i},init:function(){},mixIn:function(i){for(var u in i)i.hasOwnProperty(u)&&(this[u]=i[u]);i.hasOwnProperty("toString")&&(this.toString=i.toString)},clone:function(){return this.init.prototype.extend(this)}}})(),g=p.WordArray=f.extend({init:function(i,u){i=this.words=i||[],u!=o?this.sigBytes=u:this.sigBytes=i.length*4},toString:function(i){return(i||L).stringify(this)},concat:function(i){var u=this.words,b=i.words,y=this.sigBytes,P=i.sigBytes;if(this.clamp(),y%4)for(var n=0;n<P;n++){var m=b[n>>>2]>>>24-n%4*8&255;u[y+n>>>2]|=m<<24-(y+n)%4*8}else for(var n=0;n<P;n+=4)u[y+n>>>2]=b[n>>>2];return this.sigBytes+=P,this},clamp:function(){var i=this.words,u=this.sigBytes;i[u>>>2]&=4294967295<<32-u%4*8,i.length=e.ceil(u/4)},clone:function(){var i=f.clone.call(this);return i.words=this.words.slice(0),i},random:function(i){for(var u=[],b=(function(r){var r=r,I=987654321,k=4294967295;return function(){I=36969*(I&65535)+(I>>16)&k,r=18e3*(r&65535)+(r>>16)&k;var S=(I<<16)+r&k;return S/=4294967296,S+=.5,S*(e.random()>.5?1:-1)}}),y=0,P;y<i;y+=4){var n=b((P||e.random())*4294967296);P=n()*987654071,u.push(n()*4294967296|0)}return new g.init(u,i)}}),v=l.enc={},L=v.Hex={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push((n>>>4).toString(16)),y.push((n&15).toString(16))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y+=2)b[y>>>3]|=parseInt(i.substr(y,2),16)<<24-y%8*4;return new g.init(b,u/2)}},w=v.Latin1={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push(String.fromCharCode(n))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y++)b[y>>>2]|=(i.charCodeAt(y)&255)<<24-y%4*8;return new g.init(b,u)}},C=v.Utf8={stringify:function(i){try{return decodeURIComponent(escape(w.stringify(i)))}catch{throw new Error("Malformed UTF-8 data")}},parse:function(i){return w.parse(unescape(encodeURIComponent(i)))}},T=p.BufferedBlockAlgorithm=f.extend({reset:function(){this._data=new g.init,this._nDataBytes=0},_append:function(i){typeof i=="string"&&(i=C.parse(i)),this._data.concat(i),this._nDataBytes+=i.sigBytes},_process:function(i){var u=this._data,b=u.words,y=u.sigBytes,P=this.blockSize,n=P*4,m=y/n;i?m=e.ceil(m):m=e.max((m|0)-this._minBufferSize,0);var r=m*P,I=e.min(r*4,y);if(r){for(var k=0;k<r;k+=P)this._doProcessBlock(b,k);var S=b.splice(0,r);u.sigBytes-=I}return new g.init(S,I)},clone:function(){var i=f.clone.call(this);return i._data=this._data.clone(),i},_minBufferSize:0}),_=p.Hasher=T.extend({cfg:f.extend(),init:function(i){this.cfg=this.cfg.extend(i),this.reset()},reset:function(){T.reset.call(this),this._doReset()},update:function(i){return this._append(i),this._process(),this},finalize:function(i){i&&this._append(i);var u=this._doFinalize();return u},blockSize:512/32,_createHelper:function(i){return function(u,b){return new i.init(b).finalize(u)}},_createHmacHelper:function(i){return function(u,b){return new R.HMAC.init(i,b).finalize(u)}}}),R=l.algo={};return l})(Math);return t})});var oe=D((F,re)=>{"use strict";(function(t,e){typeof F=="object"?re.exports=F=e(ne()):typeof define=="function"&&define.amd?define(["./core"],e):e(t.CryptoJS)})(F,function(t){return(function(){var e=t,o=e.lib,h=o.WordArray,l=o.Hasher,p=e.algo,f=[],g=p.SHA1=l.extend({_doReset:function(){this._hash=new h.init([1732584193,4023233417,2562383102,271733878,3285377520])},_doProcessBlock:function(v,L){for(var w=this._hash.words,C=w[0],T=w[1],_=w[2],R=w[3],i=w[4],u=0;u<80;u++){if(u<16)f[u]=v[L+u]|0;else{var b=f[u-3]^f[u-8]^f[u-14]^f[u-16];f[u]=b<<1|b>>>31}var y=(C<<5|C>>>27)+i+f[u];u<20?y+=(T&_|~T&R)+1518500249:u<40?y+=(T^_^R)+1859775393:u<60?y+=(T&_|T&R|_&R)-1894007588:y+=(T^_^R)-899497514,i=R,R=_,_=T<<30|T>>>2,T=C,C=y}w[0]=w[0]+C|0,w[1]=w[1]+T|0,w[2]=w[2]+_|0,w[3]=w[3]+R|0,w[4]=w[4]+i|0},_doFinalize:function(){var v=this._data,L=v.words,w=this._nDataBytes*8,C=v.sigBytes*8;return L[C>>>5]|=128<<24-C%32,L[(C+64>>>9<<4)+14]=Math.floor(w/4294967296),L[(C+64>>>9<<4)+15]=w,v.sigBytes=L.length*4,this._process(),this._hash},clone:function(){var v=l.clone.call(this);return v._hash=this._hash.clone(),v}});e.SHA1=l._createHelper(g),e.HmacSHA1=l._createHmacHelper(g)})(),t.SHA1})});var wt={};G(wt,{TrackKey:()=>V,comments:()=>O,name:()=>vt,reportTeaEvent:()=>j,version:()=>gt});var ue=Z(ee(),1),fe=Z(oe(),1);function A(){return window.appId||null}function U(){var o;let t="suda-csrf-token",e=document.cookie.split("; ");for(let h of e){let[l,p]=h.split("=");if(l===t)return decodeURIComponent(p)}return(o=window.csrfToken)!=null?o:null}function $(){let t=globalThis.CLIENT_BASE_PATH||"/";return/^\/app\/[^/]/.test(t)}function ie(){switch(globalThis.ENVIRONMENT){case"gray":return"PRE";case"online":return"ONLINE";default:return"BOE"}}function se(){return window.appEnv!=null?window.appEnv==="runtime":!0}function ae(){let t=navigator.userAgent,e=/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(t),o=/iPad|Tab|Tablet/i.test(t)&&navigator.maxTouchPoints>1;return e||o}async function ce(){var h;let t=A();if(!t)return{code:1,msg:"appId is required",data:{}};let e=$()?`/app/${t}/__runtime__/api/v1/studio/lark/user_info`:`/spark/b/${t}/lark/user_info`;return await(await fetch(e,{headers:{"X-Suda-Csrf-Token":(h=U())!=null?h:""}})).json()}var V={VIEW:"aily_agent_artifact_page_view"},Ue="08a441",$e="42b91e";function de(t){let e=String(t);return(0,fe.default)(Ue+(0,ue.default)(e+$e)).toString()}var W=!1;async function We(){var p,f,g,v;let{data:t}=await ce(),{tenantID:e,userID:o}=t||{},h=o&&o!=="0"?de(o):void 0,l=e&&e!=="0"?de(e):void 0;(p=window.collectEvent)==null||p.call(window,"init",{app_id:788827,channel:"cn",disable_auto_pv:!1,enable_ab_test:!1,enable_debug:!1,enable_stay_duration:!0,reportTime:1e3}),(g=window.collectEvent)==null||g.call(window,"config",{user_unique_id:h,device_type:ae()?"mobile":"pc",evtParams:{open_from:(f=new URLSearchParams(window.location.search).get("open-from"))!=null?f:void 0,env:ie(),user_id:h,tenant_id:l}}),W=!0,(v=window.collectEvent)==null||v.call(window,"start")}async function j({trackKey:t,trackParams:e={}}){var o;try{W||(W=!0,await We()),(o=window.collectEvent)==null||o.call(window,t,e)}catch(h){console.error(h)}}function le(){return j({trackKey:V.VIEW,trackParams:{artifact_uid:A(),agent_id:"agent_miaoda",url:window.location.href}})}function pe(){if(typeof crypto!="undefined"&&crypto.getRandomValues){let e=new Uint8Array(8);return crypto.getRandomValues(e),Array.from(e).map(o=>o.toString(16).padStart(2,"0")).join("")}let t="";for(let e=0;e<16;e++)t+=Math.floor(Math.random()*16).toString(16);return t}var me="x_sdk_device_id";function Ve(){try{let t=localStorage.getItem(me);return t||(t=pe(),localStorage.setItem(me,t)),t}catch{return pe()}}function je(){let t=typeof navigator!="undefined"?navigator.userAgent:"";return t&&(/Android/i.test(t)&&/Mobile/i.test(t)||/iPhone|iPod/i.test(t)||/BlackBerry|IEMobile|Opera Mini/i.test(t))?"mobile":"desktop"}var ze="pageSessionID";function Je(){try{return new URLSearchParams(window.location.search).get(ze)||""}catch{return""}}function Xe(t={}){let e=t.pvId||Je();return{app_id:window.appId||"",tenant_id:window.tenantId||"",user_id:window.userId||"",did:Ve(),module:"app_web",app_env:"runtime",source_type:"user",device_type:je(),release_commit_id:window.__RELEASE_COMMIT_ID__||"",...e?{pv_id:e}:{}}}function he(t){let e=Math.round(t);if(!Number.isFinite(e))throw new RangeError(`toNanoString: \u975E\u6CD5\u65F6\u95F4\u6233 ${t}`);return typeof BigInt!="function"?e===0?"0":`${e}000000`:String(BigInt(e)*BigInt(1e6))}var Ke="1.0.2";function qe(t,e){let o=Xe(e),h=he(Date.now());return{metricsData:{resource:{attributes:{sdk_version:Ke,sdk_lang:"javascript",sdk_type:"client-frontend"}},metrics:[{name:"apaas_internal_metrics_pv_uv",description:"Count of page views",unit:"",scopeName:"apaas_internal_metrics_pv_uv",sum:{aggregationTemporality:1,isMonotonic:!0,dataPoints:t.map(l=>({attributes:{...o,url:l.url,path:l.path,referrer:l.referrer},startTimeUnixNano:he(l.timestampMs),timeUnixNano:h,asDouble:1}))}}]}}}function Ge(t,e,o={},h){if(e.length===0)return;let l;try{l=JSON.stringify(qe(e,h))}catch{return}try{fetch(t,{method:"POST",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":window.csrfToken||"",...o},body:l,keepalive:!0}).catch(()=>{})}catch{}}var z="__APAAS_PV_TRACKER_STARTED__";function Qe(){try{let t=window;return t[z]?!1:(t[z]=!0,!0)}catch{return!0}}function ge(){try{window[z]=!1}catch{}}var Ze=class ve{constructor(){this.started=!1,this.disposers=[],this.holdsPvReporting=!1,this.buffer=[]}static get instance(){return this._instance||(this._instance=new ve),this._instance}start(e){var o;if(!this.started&&Qe()){this.holdsPvReporting=!0,this.config=e,this.started=!0;try{this.listenRouteChanges(),this.registerLifecycleListeners();let h=(o=e.flushIntervalMs)!=null?o:1e4;this.flushTimer=setInterval(()=>this.flush(),h)}catch(h){throw this.started=!1,this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.holdsPvReporting=!1,ge(),h}}}shutdown(){this.flush(),this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.firstFlushTimer&&(clearTimeout(this.firstFlushTimer),this.firstFlushTimer=void 0),this.started=!1;for(let e of this.disposers.splice(0))try{e()}catch{}this.holdsPvReporting&&(this.holdsPvReporting=!1,ge())}pageKey(){let{origin:e,pathname:o,search:h}=window.location;return`${e}${o}${h}`}scheduleFirstFlush(){var e;let o=(e=this.config)==null?void 0:e.firstFlushDelayMs;o==null||this.firstFlushTimer||(this.firstFlushTimer=setTimeout(()=>this.flush(),o))}recordPv(){let e=this.pageKey();this.lastKey!==e&&(this.lastKey=e,this.buffer.push({url:window.location.href,path:window.location.pathname,referrer:document.referrer,timestampMs:Date.now()}),this.scheduleFirstFlush())}flush(){if(!this.config||this.buffer.length===0)return;let e=this.buffer.splice(0);Ge(this.config.collectorUrl,e,this.config.headers,{pvId:this.config.pvId})}listenRouteChanges(){this.recordPv();let e=()=>this.recordPv();window.addEventListener("popstate",e),this.disposers.push(()=>window.removeEventListener("popstate",e)),this.patchHistory("pushState"),this.patchHistory("replaceState")}patchHistory(e){let o=history[e],h=()=>this.recordPv();history[e]=function(...l){let p=o.apply(this,l);return h(),p},this.disposers.push(()=>{history[e]=o})}registerLifecycleListeners(){let e=()=>{document.visibilityState==="hidden"&&this.flush()};document.addEventListener("visibilitychange",e),this.disposers.push(()=>document.removeEventListener("visibilitychange",e));let o=()=>this.flush();window.addEventListener("pagehide",o),this.disposers.push(()=>window.removeEventListener("pagehide",o))}},we=Ze.instance;function ye(){var o;let t=(o=A())!=null?o:"",e=$()?`/app/${t}/__runtime__/api/v1/observability/metrics/collect`:`/spark/app/${t}/runtime/api/v1/observability/metrics/collect`;we.start({collectorUrl:e})}var Ye=/\bLark\//i;function _e(){var e,o,h,l;let t=window;return typeof((h=(o=(e=t.webkit)==null?void 0:e.messageHandlers)==null?void 0:o.invokeNative)==null?void 0:h.postMessage)=="function"||typeof((l=t.Lark_Bridge)==null?void 0:l.invokeNative)=="function"?!0:Ye.test(navigator.userAgent)}function be({messageIds:t,token:e,docType:o=113}){var g,v;if(t.length===0||!e)return!1;let h={apiName:"markMiaodaFeedMessagesRead",data:{__v2__:!0,messageIds:t.map(String),token:e,docType:o}},l=window,p=(v=(g=l.webkit)==null?void 0:g.messageHandlers)==null?void 0:v.invokeNative;if(p!=null&&p.postMessage)return p.postMessage(h),!0;let f=l.Lark_Bridge;return f!=null&&f.invokeNative?(f.invokeNative(JSON.stringify(h)),!0):!1}var et=113,tt="/app/",nt="/__runtime__/api/v1/devops/read_lark_messages";function rt(t){if(!t||typeof t!="object")return[];let{data:e}=t;return Array.isArray(e)?e.map(String):e&&Array.isArray(e.message_ids)?e.message_ids.map(String):[]}var Ie=!1;async function ot(t){var h;let e=await fetch(`${tt}${t}${nt}`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":(h=U())!=null?h:""}});if(!e.ok)return[];let o=await e.json();return rt(o)}async function Se(){if(Ie||!_e())return;Ie=!0;let t=A();if(t)try{let e=await ot(t);if(!e.length)return;be({messageIds:e,token:t,docType:et})}catch{}}function Ee(){let t="inspector-id";document.addEventListener("DOMContentLoaded",()=>{let e=window.Babel;if(!e||!e.registerPlugin)return;let o=null,h=()=>{let p={},f=0;return document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach(g=>{let v=g.getAttribute("src");if(v){let L=v.split("?")[0],w=L.split("/").pop()||L;p[w]=w in p?"":L}else{f++;let L=f===1?"Inline Babel script":`Inline Babel script (${f})`;p[L]=g.getAttribute("data-filename")||`inline-${f-1}`}}),p};e.availablePlugins&&delete e.availablePlugins[t],e.registerPlugin(t,({types:p})=>({visitor:{JSXOpeningElement(f,g){let v=f.node;if(v.name&&v.name.type==="JSXMemberExpression")return;for(let y=0;y<v.attributes.length;y++){let P=v.attributes[y];if(P.type==="JSXAttribute"&&P.name&&P.name.name==="data-inspector-id")return}let L=g.file&&g.file.opts&&g.file.opts.filename||"?";o===null&&(o=h());let w=L.split("?")[0],C=w.split("/").pop()||w,T=o[L]||o[C]||w.replace(/^\/?[a-z][a-z0-9+.-]*:\/{1,2}[^/]+/i,"").replace(/^\/+/,"")||L,_=v.loc&&v.loc.start,R=_?_.line:0,i=_?_.column+1:0,u=v.name&&v.name.type==="JSXIdentifier"?v.name.name:T,b=`jsx:${T}:${u}:${R}:${i}`;v.attributes.push(p.jsxAttribute(p.jsxIdentifier("data-inspector-id"),p.stringLiteral(b)))}}}));let l="";try{let p=document.getElementById("__srcmap");if(p&&p.textContent){let f=JSON.parse(p.textContent),g=f==null?void 0:f.file;typeof g=="string"&&(l=g)}}catch{}document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((p,f)=>{let g=p.getAttribute("data-plugins")||"";if(g.indexOf(t)<0&&p.setAttribute("data-plugins",g?`${g},${t}`:t),!p.hasAttribute("data-filename")){let v=l?`${l}#inline-${f}`:`inline-${f}`;p.setAttribute("data-filename",p.getAttribute("src")||v)}})})}var O={};G(O,{destroy:()=>ut,init:()=>X,version:()=>dt});var it=new Set(["https://comment.feishuapp.cn","https://comment.aiforce.cloud","https://comment.doubaoapps.com","https://comment.feishu.link","https://comment.feishuapp.com","https://comment.doubaowork.link","https://comment.doubao.link"]);function H(t,e){try{let o=new URL(t.src,document.URL);return!t.isConnected||t.hasAttribute("srcdoc")||!(e?o.origin===e:it.has(o.origin))||o.username||o.password?void 0:o}catch{return}}function x(){try{let t=window.__miaodaCommentIframeOrigin__;if(!t)return;let e=new URL(t);return e.protocol==="https:"&&!e.username&&!e.password&&e.origin===t?t:void 0}catch{return}}var ke="ccm-comment-bootstrap",st=x();function Ce(){return(t,e,o)=>{let h=H(t,st);return h?new Promise((l,p)=>{var C;let f=()=>{clearTimeout(w),window.removeEventListener("message",L),o.removeEventListener("abort",v)},g=T=>{f(),p(T)},v=()=>g(new Error("Comment session destroyed")),L=T=>{let _=T.data;if(T.source!==t.contentWindow||T.origin!==h.origin||(_==null?void 0:_.channel)!==ke||_.version!==1||_.type!=="waiting"||_.bootstrapSource===void 0)return;if(typeof _.bootstrapSource!="string"||!_.bootstrapSource.length||_.bootstrapSource.length>65536||typeof _.bootstrapVersion!="string"||!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*)?$/.test(_.bootstrapVersion)||_.bootstrapVersion.length>64||typeof _.buildId!="string"||!_.buildId.length||_.buildId.length>128){g(new Error("Invalid comment bootstrap payload"));return}f();let R=window,i=R.CCMCommentBootstrap,u=document.createElement("script");e&&(u.nonce=e),u.textContent=_.bootstrapSource;try{R.CCMCommentBootstrap=void 0,document.head.appendChild(u);let b=R.CCMCommentBootstrap;if(!b||typeof b.init!="function"||b.version!==_.bootstrapVersion||b.buildId!==_.buildId)throw new Error("Comment bootstrap blocked or version/buildId mismatch");l(b)}catch(b){R.CCMCommentBootstrap=i,p(b)}finally{u.remove()}},w=setTimeout(()=>g(new Error("Comment bootstrap announcement timed out")),15e3);if(window.addEventListener("message",L),o.addEventListener("abort",v,{once:!0}),o.aborted){v();return}(C=t.contentWindow)==null||C.postMessage({channel:ke,version:1,type:"request-bootstrap"},h.origin)}):Promise.reject(new Error("Untrusted comment iframe"))}}function Pe(t){let e;function o(){e==null||e.session.destroy()}function h(l){let{iframe:p}=l;if(!(p instanceof HTMLIFrameElement))throw new Error("A comment iframe is required");if((e==null?void 0:e.iframe)===p)return e.session;o();let f=new AbortController,g,v=new Promise((C,T)=>{let _=()=>{i(),C()},R=()=>{i(),T(new Error("Comment session destroyed"))},i=()=>{document.removeEventListener("DOMContentLoaded",_),f.signal.removeEventListener("abort",R)};f.signal.addEventListener("abort",R,{once:!0}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",_,{once:!0}):_()}).then(async()=>{if(f.signal.aborted)throw new Error("Comment session destroyed");let C=await t(l,f.signal);if(g=C,f.signal.aborted)throw C.destroy(),new Error("Comment session destroyed");return C.ready}),L=C=>{C.persisted||w.destroy()},w={ready:v,destroy(){f.abort(),g==null||g.destroy(),window.removeEventListener("pagehide",L),(e==null?void 0:e.session)===w&&(e=void 0)}};return e={iframe:p,session:w},window.addEventListener("pagehide",L),v.catch(()=>w.destroy()),w}return{init:h,destroy:o}}var at=document.currentScript instanceof HTMLScriptElement?document.currentScript.nonce:void 0,Te="__miaodaCommentRuntime__",Re=window,ct=Ce(),Le,J=(Le=Re[Te])!=null?Le:Pe(async(t,e)=>{let o=await ct(t.iframe,t.nonce,e);if(e.aborted)throw new Error("Comment session destroyed");return o.init(t)});Re[Te]=J;var dt="alpha.20261125112151";function X({iframe:t,nonce:e=at}){return J.init({iframe:t,nonce:e})}var ut=J.destroy;function Ae(){let t=()=>{let e=document.getElementById("miaoda-html-comment");if(e instanceof HTMLIFrameElement)try{X({iframe:e}).ready.catch(o=>{console.warn("[MiaodaComments] initialization failed",o)})}catch(o){console.warn("[MiaodaComments] initialization failed",o)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t,{once:!0}):t()}var ft=/^[MmLlHhVvCcSsQqTtAaZz0-9.,\- ]+$/,lt=/^app_[a-zA-Z0-9]+$/;function Me(t){return typeof t=="string"&&lt.test(t)?t:""}function pt(t,e){try{let o=new URL(String(t)),h=e?"https://accounts.doubao.com":"https://open.feishu.cn",l=e?"/authorize":"/open-apis/authen/v1/authorize";return o.protocol==="https:"&&!o.username&&!o.password&&o.origin===h&&o.pathname===l?o.href:""}catch{return""}}function mt(t){if(!t||typeof t!="object")return!1;let e=t;return[e.top,e.right,e.bottom,e.left].every(o=>typeof o=="number"&&Number.isFinite(o)&&o>=0)}function ht(t,e={}){var m,r,I,k;let o=H(t,e.trustedOrigin);if(!o)return()=>{};let h=(m=e.location)!=null?m:window.location,l=(r=e.fetch)!=null?r:window.fetch.bind(window),p=(I=e.navigate)!=null?I:(S=>window.location.assign(S)),f=Me((k=e.appId)!=null?k:window.appId),g=document.documentElement,v=g.style.getPropertyValue("overflow"),L=g.style.getPropertyPriority("overflow"),w=!1,C=!1,T=!1,_=!1,R=()=>{var S;(S=t.contentWindow)==null||S.postMessage({type:"ccm-share-init",pageUrl:h.href},o.origin)},i=S=>{S&&!w?(w=!0,g.style.setProperty("overflow","hidden")):!S&&w&&(w=!1,v?g.style.setProperty("overflow",v,L):g.style.removeProperty("overflow"))},u=async()=>{var s;if(C||!f)return;let S=h.hostname.toLowerCase(),E=S.endsWith(".doubao.link"),c=S.endsWith(".feishu.link");if(!(!E&&!c)){C=!0;try{let d=E?`${o.origin}/iframe/login?app_id=${encodeURIComponent(f)}&redirect_uri=${encodeURIComponent(h.href)}`:`/app/${encodeURIComponent(f)}/__runtime__/api/v1/account/login/url?acceptedPolicy=true&redirectURI=${encodeURIComponent(h.href)}`,a=await l(d,{credentials:"include",cache:"no-store"});if(!a.ok)throw new Error("LOGIN_URL_REQUEST_FAILED");let K=await a.json(),q=pt(K.status_code==="0"?(s=K.data)==null?void 0:s.loginURL:void 0,E);if(!q)throw new Error("INVALID_LOGIN_URL");p(q)}catch{C=!1}}},b=()=>{T||!f||(T=!0,p(`/app/${encodeURIComponent(f)}/runtime/page/logout?redirect=${encodeURIComponent(h.href)}`))},y=S=>{if(S.source!==t.contentWindow||S.origin!==o.origin)return;let E=S.data||{};if(E.version===1&&E.type==="ccm-share-login"){u();return}if(E.version===1&&E.type==="ccm-share-logout"){b();return}if(E.type==="ccm-share-ready"){R();return}if(E.type==="ccm-share-clip"){if(E.mode==="none")t.style.clipPath="none";else if(E.mode==="inset"&&mt(E.rect)){let{top:c,right:s,bottom:d,left:a}=E.rect;t.style.clipPath=`inset(${c}px ${s}px ${d}px ${a}px)`}else E.mode==="path"&&typeof E.path=="string"&&ft.test(E.path)&&(t.style.clipPath=`path("${E.path}")`);return}E.type==="ccm-share-scroll-lock"&&typeof E.locked=="boolean"&&i(E.locked)},P=()=>{_||(_=!0,t.removeEventListener("load",R),window.removeEventListener("message",y),window.removeEventListener("pagehide",n),i(!1))},n=S=>{S.persisted||P()};return t.addEventListener("load",R),window.addEventListener("message",y),window.addEventListener("pagehide",n),R(),P}function Be(t={}){let e=Me(window.appId),o=x();if(!e||!o)return()=>{};let h=!1,l=()=>{},p=()=>{if(h)return;let f=document.getElementById("miaoda-html-comment");f instanceof HTMLIFrameElement&&(l=ht(f,{...t,appId:e,trustedOrigin:o}))};return document.readyState==="loading"?document.addEventListener("DOMContentLoaded",p,{once:!0}):p(),()=>{h=!0,document.removeEventListener("DOMContentLoaded",p),l()}}var gt="alpha.20261125112151",vt="@lark-apaas/miaoda-coding-sdk";Ee();Be();se()&&(le(),ye());Se();Ae();return De(wt);})();
+</script><meta property="og:title" content="遗产实物清点"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/11.svg"><script type="application/json" id="__srcmap">{"gen":"f50c78d0","file":"index.html","entries":[{"id":"html:f50c78d0:0","tag":"html","openStart":16,"attrEnd":34,"openEnd":35,"textRuns":[[35,36],[10251,10252],[106216,106217]],"parentId":null,"childIds":["html:f50c78d0:1","html:f50c78d0:6"],"line":2,"column":1,"closeStart":106217,"closeEnd":106224},{"id":"html:f50c78d0:1","tag":"head","openStart":36,"attrEnd":41,"openEnd":42,"textRuns":[[42,43],[65,66],[168,169],[212,213],[574,575],[637,638],[10243,10244]],"parentId":"html:f50c78d0:0","childIds":["html:f50c78d0:2","html:f50c78d0:3","html:f50c78d0:4","html:f50c78d0:5"],"line":3,"column":1,"closeStart":10244,"closeEnd":10251},{"id":"html:f50c78d0:2","tag":"meta","openStart":43,"attrEnd":64,"openEnd":65,"textRuns":[],"parentId":"html:f50c78d0:1","childIds":[],"line":4,"column":1,"closeEnd":65},{"id":"html:f50c78d0:3","tag":"meta","openStart":66,"attrEnd":167,"openEnd":168,"textRuns":[],"parentId":"html:f50c78d0:1","childIds":[],"line":5,"column":1,"closeEnd":168},{"id":"html:f50c78d0:4","tag":"meta","openStart":169,"attrEnd":211,"openEnd":212,"textRuns":[],"parentId":"html:f50c78d0:1","childIds":[],"line":6,"column":1,"closeEnd":212},{"id":"html:f50c78d0:5","tag":"link","openStart":213,"attrEnd":573,"openEnd":574,"textRuns":[],"parentId":"html:f50c78d0:1","childIds":[],"line":7,"column":1,"closeEnd":574},{"id":"html:f50c78d0:6","tag":"body","openStart":10252,"attrEnd":10257,"openEnd":10258,"textRuns":[[10258,10259],[10297,10298],[10320,10321],[10355,10356],[10480,10481],[10517,10518],[10604,10605],[10660,10662],[18590,18592],[106208,106209]],"parentId":"html:f50c78d0:0","childIds":["html:f50c78d0:7","html:f50c78d0:8","html:f50c78d0:9","html:f50c78d0:10","html:f50c78d0:13","html:f50c78d0:14","html:f50c78d0:15"],"line":160,"column":1,"closeStart":106209,"closeEnd":106216},{"id":"html:f50c78d0:7","tag":"header","openStart":10259,"attrEnd":10287,"openEnd":10288,"textRuns":[],"parentId":"html:f50c78d0:6","childIds":[],"line":161,"column":1,"closeStart":10288,"closeEnd":10297},{"id":"html:f50c78d0:8","tag":"main","openStart":10298,"attrEnd":10312,"openEnd":10313,"textRuns":[],"parentId":"html:f50c78d0:6","childIds":[],"line":162,"column":1,"closeStart":10313,"closeEnd":10320},{"id":"html:f50c78d0:9","tag":"nav","openStart":10321,"attrEnd":10348,"openEnd":10349,"textRuns":[],"parentId":"html:f50c78d0:6","childIds":[],"line":163,"column":1,"closeStart":10349,"closeEnd":10355},{"id":"html:f50c78d0:10","tag":"div","openStart":10356,"attrEnd":10393,"openEnd":10394,"textRuns":[],"parentId":"html:f50c78d0:6","childIds":["html:f50c78d0:11","html:f50c78d0:12"],"line":164,"column":1,"closeStart":10474,"closeEnd":10480},{"id":"html:f50c78d0:11","tag":"div","openStart":10394,"attrEnd":10431,"openEnd":10432,"textRuns":[],"parentId":"html:f50c78d0:10","childIds":[],"line":164,"column":39,"closeStart":10432,"closeEnd":10438},{"id":"html:f50c78d0:12","tag":"div","openStart":10438,"attrEnd":10467,"openEnd":10468,"textRuns":[],"parentId":"html:f50c78d0:10","childIds":[],"line":164,"column":83,"closeStart":10468,"closeEnd":10474},{"id":"html:f50c78d0:13","tag":"div","openStart":10481,"attrEnd":10510,"openEnd":10511,"textRuns":[],"parentId":"html:f50c78d0:6","childIds":[],"line":165,"column":1,"closeStart":10511,"closeEnd":10517},{"id":"html:f50c78d0:14","tag":"input","openStart":10518,"attrEnd":10603,"openEnd":10604,"textRuns":[],"parentId":"html:f50c78d0:6","childIds":[],"line":166,"column":1,"closeEnd":10604},{"id":"html:f50c78d0:15","tag":"input","openStart":10605,"attrEnd":10659,"openEnd":10660,"textRuns":[],"parentId":"html:f50c78d0:6","childIds":[],"line":167,"column":1,"closeEnd":10660}]}</script>
+<meta charset="utf-8" data-inspector-id="html:f50c78d0:2">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1" data-inspector-id="html:f50c78d0:3">
+<meta name="theme-color" content="#f6f7f9" data-inspector-id="html:f50c78d0:4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5eff'/%3E%3Cpath d='M16 44V26l16-10 16 10v18' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M26 44V33h12v11' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E" data-inspector-id="html:f50c78d0:5">
+<title>遗产实物清点 · Estate Contents Inventory</title>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#111418;--mut:#6b7280;--line:#e3e6ea;
+  --accent:#1f5eff;--accent2:#0b3ec9;--ok:#0f8a52;--warn:#b45309;--bad:#c0392b;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,"Noto Sans SC",sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:30;background:rgba(245,246,248,.92);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+  padding:10px 14px calc(10px);display:flex;align-items:center;gap:10px;min-height:52px}
+.top .tt{font-size:16px;font-weight:650;letter-spacing:.2px;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .sub{display:block;font-size:11px;color:var(--mut);font-weight:400;margin-top:1px}
+.iconbtn{border:0;background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:34px;height:34px;display:grid;place-items:center;font-size:15px;box-shadow:var(--shadow)}
+main{max-width:760px;margin:0 auto;padding:12px 14px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.card.tap:active{transform:scale(.995)}
+.row{display:flex;align-items:center;gap:10px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut)}
+.small{font-size:12px}
+.tiny{font-size:11px}
+.b{font-weight:600}
+.mono{font-variant-numeric:tabular-nums}
+h2{font-size:13px;color:var(--mut);font-weight:600;margin:18px 4px 8px;letter-spacing:.4px}
+h2:first-child{margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 14px;
+  font-size:14px;font-weight:550;box-shadow:var(--shadow)}
+.btn:active{background:#f1f3f6}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:active{background:var(--accent2)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn.danger{color:var(--bad);border-color:#f0cdc9}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;
+  font-size:11.5px;background:#eef1f5;color:#3b4453;font-weight:500;white-space:nowrap}
+.chip.ok{background:#e6f5ee;color:#0b6b41}
+.chip.warn{background:#fdf3e3;color:#8a4b06}
+.chip.bad{background:#fdecea;color:#8f2a1f}
+.chip.acc{background:#e9efff;color:#1b45b8}
+.dot{width:8px;height:8px;border-radius:99px;display:inline-block;flex:none}
+.d-A{background:#0f8a52}.d-B{background:#2f7fd1}.d-C{background:#c98a09}.d-D{background:#c0392b}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f0f2f5}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--mut);font-size:13px;flex:none}
+.kv .v{font-size:13.5px;font-weight:550;text-align:right;word-break:break-word}
+label.f{display:block;margin-bottom:10px}
+label.f .lb{display:block;font-size:12px;color:var(--mut);margin-bottom:5px;font-weight:500}
+input[type=text],input[type=date],input[type=number],input[type=password],select,textarea{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;
+  padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#9db4ff;box-shadow:0 0 0 3px rgba(31,94,255,.1)}
+textarea{min-height:64px;resize:vertical}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:none;padding:8px 2px 7px;display:flex;
+  flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8a93a2;font-weight:500}
+.tabs button.on{color:var(--accent)}
+.tabs .ic{font-size:17px;line-height:1}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#eceff3;display:block}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.icard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.icard .meta{padding:6px 7px 7px}
+.icard .c1{font-size:10.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.icard .c2{font-size:12px;font-weight:550;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{text-align:center;color:var(--mut);padding:36px 16px;font-size:13.5px}
+.empty .big{font-size:30px;margin-bottom:8px;opacity:.5}
+.sheetwrap{position:fixed;inset:0;z-index:60;display:none}
+.sheetwrap.on{display:block}
+.sheetwrap .bd{position:absolute;inset:0;background:rgba(17,20,24,.38)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;
+  background:var(--bg);border-radius:18px 18px 0 0;padding:8px 14px calc(18px + env(safe-area-inset-bottom));
+  animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .grab{width:38px;height:4px;border-radius:9px;background:#d5d9df;margin:6px auto 12px}
+.sheet h3{margin:0 0 12px;font-size:16px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.hd h3{margin:0}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
+  background:#111418;color:#fff;padding:9px 16px;border-radius:11px;font-size:13px;z-index:90;
+  opacity:0;pointer-events:none;transition:.2s;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.seg{display:flex;background:#eceff3;border-radius:11px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:550;color:#5b6472}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.bar{height:7px;border-radius:9px;background:#eceff3;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.alert{border-radius:12px;padding:11px 13px;font-size:12.8px;line-height:1.55;margin-bottom:12px}
+.alert.warn{background:#fdf3e3;color:#7a4205;border:1px solid #f3e0c2}
+.alert.bad{background:#fdecea;color:#8f2a1f;border:1px solid #f3cfcb}
+.alert.ok{background:#e9f6f0;color:#0b6b41;border:1px solid #cfe9df}
+.alert.info{background:#eef3ff;color:#1b3f9e;border:1px solid #d8e2ff}
+.ph{width:100%;border-radius:12px;background:#eceff3;display:block;max-height:52vh;object-fit:contain}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cvwrap{position:relative;touch-action:none;background:#0d0f12;border-radius:12px;overflow:hidden}
+.cvwrap canvas{display:block;width:100%;height:auto}
+.pill{font-size:10.5px;padding:1px 6px;border-radius:6px;background:#eef1f5;color:#5b6472;font-weight:600}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{text-align:left;color:var(--mut);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line);font-size:11px}
+table.t td{padding:6px 4px;border-bottom:1px solid #f2f4f7;vertical-align:top}
+table.t td span{display:inline}
+.right{text-align:right}
+/* ===== 报告 / 打印 ===== */
+.report{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 18px;font-size:12.5px;line-height:1.65;color:#1a1d22}
+.report h1{font-size:19px;margin:0 0 4px;letter-spacing:.3px}
+.report h2{font-size:13.5px;color:#111;margin:20px 0 8px;padding-bottom:5px;border-bottom:1px solid #e3e6ea;letter-spacing:0}
+.report .rsub{color:#6b7280;font-size:11.5px}
+.report .rkv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed #eef0f3}
+.report .rkv b{font-weight:600}
+.report table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:6px}
+.report th{background:#f3f5f8;text-align:left;padding:5px 4px;border:1px solid #e3e6ea;font-weight:600;font-size:10px}
+.report td{padding:4px;border:1px solid #e9ecf0;vertical-align:top}
+.report .thumbs img{width:26px;height:26px;object-fit:cover;border-radius:4px;margin-right:2px}
+.report .en{color:#6b7280;font-size:10px;display:block}
+.report .sig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.report .sigline{border-top:1px solid #9aa1ab;padding-top:5px;font-size:10.5px;color:#4b5563;margin-top:34px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px -2px}
+.tscroll table{min-width:680px}
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  body{background:#fff;padding:0}
+  .top,.tabs,.sheetwrap,.toast,.no-print{display:none!important}
+  main{max-width:none;padding:0}
+  .report{border:0;border-radius:0;padding:0;font-size:10pt}
+  .card{box-shadow:none;border:0;padding:0;margin:0}
+  .report h2{page-break-after:avoid}
+  .report table{page-break-inside:auto;font-size:7.4pt;table-layout:fixed;min-width:0}
+  .tscroll{overflow:visible;margin:0}
+  .tscroll table{min-width:0}
+  .report td,.report th{word-break:break-word;padding:3px 2px}
+  .report tr{page-break-inside:avoid}
+}
+</style>
+</head>
+<body data-inspector-id="html:f50c78d0:6">
+<header class="top" id="top" data-inspector-id="html:f50c78d0:7"></header>
+<main id="app" data-inspector-id="html:f50c78d0:8"></main>
+<nav class="tabs" id="tabs" data-inspector-id="html:f50c78d0:9"></nav>
+<div class="sheetwrap" id="sheetwrap" data-inspector-id="html:f50c78d0:10"><div class="bd" data-act="closesheet" data-inspector-id="html:f50c78d0:11"></div><div class="sheet" id="sheet" data-inspector-id="html:f50c78d0:12"></div></div>
+<div class="toast" id="toast" data-inspector-id="html:f50c78d0:13"></div>
+<input type="file" id="fileIn" accept="image/*" capture="environment" multiple hidden data-inspector-id="html:f50c78d0:14">
+<input type="file" id="logoIn" accept="image/*" hidden data-inspector-id="html:f50c78d0:15">
+
+<script type="text/plain" id="workerSrc">
+// 遗产实物清点 · 行情代理（Cloudflare Worker）
+// 部署后得到一个 https://xxx.workers.dev 地址，把它填进 APP「设置 → 数据源」。
+//
+// 需要的变量（Worker → Settings → Variables and Secrets）：
+//   EBAY_CLIENT_ID   文本    eBay 开发者 App 的 Client ID
+//   EBAY_SECRET      Secret  eBay 开发者 App 的 Client Secret
+//   EBAY_ENV         文本    可选，填 sandbox 走沙箱；不填走生产
+//   DISCOGS_TOKEN    Secret  可选，Discogs 个人 token（黑胶/唱片用）
+//   PROXY_KEY        Secret  可选，设了之后 APP 里要填同一个口令才能调
+//
+// 路由：
+//   GET /health                     看哪些变量配好了、连不连得上
+//   GET /?q=胡桃木五斗柜             默认走 eBay 在售价
+//   GET /?src=discogs&q=Kind%20of%20Blue  走 Discogs 成交估价
+//
+// 统一返回：{ ok, source, kind, currency, low, median, high, count, note, samples }
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "*",
+  "Access-Control-Allow-Methods": "GET,OPTIONS",
+  "Access-Control-Max-Age": "86400"
+};
+
+const json = (o, s) =>
+  new Response(JSON.stringify(o), {
+    status: s || 200,
+    headers: Object.assign({ "content-type": "application/json; charset=utf-8" }, CORS)
+  });
+
+function quantiles(values) {
+  const v = values.slice().sort((a, b) => a - b);
+  if (!v.length) return { p25: 0, p50: 0, p75: 0 };
+  const at = t => v[Math.min(v.length - 1, Math.round((v.length - 1) * t))];
+  return { p25: at(0.25), p50: at(0.5), p75: at(0.75) };
+}
+
+/* ---------------- eBay ---------------- */
+
+let ebayTok = "";
+let ebayExp = 0;
+
+const ebayBase = env => (env.EBAY_ENV === "sandbox" ? "https://api.sandbox.ebay.com" : "https://api.ebay.com");
+
+async function ebayToken(env) {
+  if (ebayTok && Date.now() < ebayExp - 60000) return ebayTok;
+  if (!env.EBAY_CLIENT_ID || !env.EBAY_SECRET) {
+    throw new Error("没配 EBAY_CLIENT_ID / EBAY_SECRET");
+  }
+  const r = await fetch(ebayBase(env) + "/identity/v1/oauth2/token", {
+    method: "POST",
+    headers: {
+      "content-type": "application/x-www-form-urlencoded",
+      authorization: "Basic " + btoa(env.EBAY_CLIENT_ID + ":" + env.EBAY_SECRET)
+    },
+    body:
+      "grant_type=client_credentials&scope=" +
+      encodeURIComponent("https://api.ebay.com/oauth/api_scope")
+  });
+  const txt = await r.text();
+  if (!r.ok) throw new Error("拿 token 失败 HTTP " + r.status + "：" + txt.slice(0, 200));
+  const j = JSON.parse(txt);
+  ebayTok = j.access_token;
+  ebayExp = Date.now() + (j.expires_in || 7200) * 1000;
+  return ebayTok;
+}
+
+async function ebayQuote(q, env, market) {
+  const t = await ebayToken(env);
+  const url =
+    ebayBase(env) +
+    "/buy/browse/v1/item_summary/search?limit=50&filter=" +
+    encodeURIComponent("buyingOptions:{FIXED_PRICE}") +
+    "&q=" +
+    encodeURIComponent(q);
+  const r = await fetch(url, {
+    headers: { authorization: "Bearer " + t, "X-EBAY-C-MARKETPLACE-ID": market }
+  });
+  const txt = await r.text();
+  if (!r.ok) throw new Error("eBay 搜索失败 HTTP " + r.status + "：" + txt.slice(0, 240));
+  const j = JSON.parse(txt);
+  const items = (j.itemSummaries || [])
+    .map(x => ({
+      title: x.title,
+      price: Number(x.price && x.price.value),
+      currency: x.price && x.price.currency,
+      url: x.itemWebUrl
+    }))
+    .filter(x => x.price > 0);
+  const qs = quantiles(items.map(x => x.price));
+  return {
+    ok: true,
+    source: env.EBAY_ENV === "sandbox" ? "eBay 沙箱（测试数据，非真实行情）" : "eBay 在售价",
+    kind: "listing",
+    currency: (items[0] && items[0].currency) || "USD",
+    low: Math.round(qs.p25),
+    median: Math.round(qs.p50),
+    high: Math.round(qs.p75),
+    count: items.length,
+    note: "在售价，不是成交价；eBay 不提供免费成交价 API",
+    samples: items.slice(0, 8)
+  };
+}
+
+/* ---------------- Discogs ---------------- */
+
+async function discogsQuote(q, env) {
+  if (!env.DISCOGS_TOKEN) throw new Error("没配 DISCOGS_TOKEN");
+  const H = {
+    authorization: "Discogs token=" + env.DISCOGS_TOKEN,
+    "user-agent": "EstateInventory/1.0 +https://workers.dev"
+  };
+
+  const sr = await fetch(
+    "https://api.discogs.com/database/search?type=release&per_page=3&q=" + encodeURIComponent(q),
+    { headers: H }
+  );
+  const stxt = await sr.text();
+  if (!sr.ok) throw new Error("Discogs 搜索失败 HTTP " + sr.status + "：" + stxt.slice(0, 200));
+  const sj = JSON.parse(stxt);
+  const hit = (sj.results || []).find(x => x.id);
+  if (!hit) {
+    return { ok: true, source: "Discogs", kind: "estimate", count: 0, note: "没搜到对应版本", samples: [] };
+  }
+
+  const pr = await fetch("https://api.discogs.com/marketplace/price_suggestions/" + hit.id, { headers: H });
+  const ptxt = await pr.text();
+  if (!pr.ok) throw new Error("Discogs 估价失败 HTTP " + pr.status + "：" + ptxt.slice(0, 200));
+  const pj = JSON.parse(ptxt);
+
+  const vals = Object.keys(pj)
+    .map(k => ({ grade: k, value: Number(pj[k] && pj[k].value), currency: pj[k] && pj[k].currency }))
+    .filter(x => x.value > 0);
+  if (!vals.length) {
+    return { ok: true, source: "Discogs", kind: "estimate", count: 0, note: "该版本暂无成交样本", samples: [] };
+  }
+  const qs = quantiles(vals.map(x => x.value));
+  const vg = vals.find(x => /Very Good Plus/i.test(x.grade));
+  return {
+    ok: true,
+    source: "Discogs 成交估价",
+    kind: "estimate",
+    currency: vals[0].currency || "USD",
+    low: Math.round(qs.p25 * 100) / 100,
+    median: Math.round((vg ? vg.value : qs.p50) * 100) / 100,
+    high: Math.round(qs.p75 * 100) / 100,
+    count: vals.length,
+    note: "按品相分档的成交估价，取 VG+ 为中位",
+    samples: vals.map(x => ({ title: x.grade, price: x.value, currency: x.currency }))
+  };
+}
+
+/* ---------------- 入口 ---------------- */
+
+export default {
+  async fetch(request, env, ctx) {
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+
+    const u = new URL(request.url);
+    const path = u.pathname.replace(/\/+$/, "") || "/";
+
+    if (path === "/health") {
+      return json({
+        ok: true,
+        env: env.EBAY_ENV === "sandbox" ? "sandbox" : "production",
+        ebay: { id: !!env.EBAY_CLIENT_ID, secret: !!env.EBAY_SECRET },
+        discogs: { token: !!env.DISCOGS_TOKEN },
+        guard: !!env.PROXY_KEY
+      });
+    }
+
+    if (env.PROXY_KEY && request.headers.get("x-api-key") !== env.PROXY_KEY) {
+      return json({ ok: false, error: "口令不对（PROXY_KEY）" }, 401);
+    }
+
+    const q = (u.searchParams.get("q") || "").trim();
+    if (!q) return json({ ok: false, error: "缺少 q 参数" }, 400);
+
+    const src = (u.searchParams.get("src") || "ebay").toLowerCase();
+    const market = u.searchParams.get("market") || "EBAY_US";
+
+    // 同一关键词 6 小时内复用，省额度
+    const cache = caches.default;
+    const ck = new Request("https://cache.internal/" + src + "/" + market + "/" + encodeURIComponent(q));
+    const hit = await cache.match(ck);
+    if (hit) {
+      const body = await hit.text();
+      return new Response(body, {
+        headers: Object.assign({ "content-type": "application/json; charset=utf-8", "x-cache": "HIT" }, CORS)
+      });
+    }
+
+    try {
+      let out;
+      if (src === "ebay") out = await ebayQuote(q, env, market);
+      else if (src === "discogs") out = await discogsQuote(q, env);
+      else return json({ ok: false, error: "不认识的 src：" + src }, 400);
+
+      const res = new Response(JSON.stringify(out), {
+        headers: Object.assign({ "content-type": "application/json; charset=utf-8", "x-cache": "MISS" }, CORS)
+      });
+      ctx.waitUntil(cache.put(ck, res.clone()));
+      return res;
+    } catch (e) {
+      return json({ ok: false, error: String((e && e.message) || e) }, 502);
+    }
+  }
+};
+</script>
+
+<script>
+"use strict";
+/* ============================================================
+   遗产实物清点工具 · 单文件版 v0.1.9
+   数据全部存于本机 IndexedDB，不上传服务器。
+   ============================================================ */
+
+/* ---------- 基础工具 ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const uid = p => p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : null; };
+const money = n => n == null || n === "" ? "—" : "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+const dt = ts => { if (!ts) return "—"; const d = new Date(ts); const p = x => String(x).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); };
+const dtm = ts => { if (!ts) return "—"; const d = new Date(ts); const p = x => String(x).padStart(2, "0"); return dt(ts) + " " + p(d.getHours()) + ":" + p(d.getMinutes()); };
+const todayStr = () => new Date().toISOString().slice(0, 10);
+function toast(msg, ms = 1900) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), ms); }
+function confirmBox(msg) { return window.confirm(msg); }
+
+/* ---------- 常量 ---------- */
+const CASE_TYPES = [
+  { id: "probate", zh: "遗嘱认证 Probate", en: "Probate" },
+  { id: "tax", zh: "遗产税 Estate Tax", en: "Estate Tax" },
+  { id: "divorce", zh: "离婚分割 Divorce", en: "Divorce Division" },
+  { id: "donation", zh: "慈善捐赠 Donation", en: "Charitable Donation" },
+  { id: "insurance", zh: "保险理赔 Insurance", en: "Insurance Claim" },
+  { id: "liquidation", zh: "变卖清点 Liquidation", en: "Liquidation" }
+];
+const STATUS = [
+  { id: "intake", zh: "建档", en: "Intake" },
+  { id: "capture", zh: "采集中", en: "Capturing" },
+  { id: "review", zh: "待复核", en: "In Review" },
+  { id: "issue", zh: "待出具", en: "Ready to Issue" },
+  { id: "issued", zh: "已交付", en: "Issued" },
+  { id: "archive", zh: "归档", en: "Archived" }
+];
+const CONDS = [
+  { id: "mint", zh: "完好", en: "Excellent" },
+  { id: "good", zh: "良好", en: "Good" },
+  { id: "fair", zh: "一般", en: "Fair" },
+  { id: "poor", zh: "破损", en: "Poor" }
+];
+const SRC_TYPES = [
+  { id: "sale", zh: "真实成交记录", en: "Completed sale" },
+  { id: "manual", zh: "评估人判断", en: "Appraiser judgment" },
+  { id: "declared", zh: "委托人申报", en: "Owner declared" },
+  { id: "quote", zh: "商家报价", en: "Dealer ask" },
+  { id: "none", zh: "无来源", en: "No source" }
+];
+const PLANS = {
+  percase: { zh: "按件计费", en: "Per case", limit: 9999, price: "$49 / 案" },
+  solo: { zh: "Solo", en: "Solo", limit: 5, price: "$199 / 月 · 5 案" },
+  firm: { zh: "Firm", en: "Firm", limit: 20, price: "$599 / 月 · 20 案" },
+  white: { zh: "白标", en: "White label", limit: 999, price: "$999 / 月 · 无限" }
+};
+const ROOMS = ["客厅 Living", "餐厅 Dining", "厨房 Kitchen", "主卧 Master", "次卧 Bedroom", "书房 Study", "车库 Garage", "储物间 Storage", "阁楼 Attic", "地下室 Basement"];
+
+/* ---------- 状态 ---------- */
+let S = null;
+const photoCache = {};   // id -> {rec, url}
+let geo = null;
+let pendingCapture = null;
+let saveTimer = null;
+
+function blankState() {
+  return {
+    v: 1,
+    settings: {
+      lang: "zh", operator: "", reviewer: "",
+      firm: { name: "", license: "", address: "", logo: "" },
+      plan: "firm",
+      price: { provider: "discogs", key: "", endpoint: "", dtoken: "XwlbwWhkowaikMXGoNwjXvRvGorEXKUbqRfaIVPZ", note: "" },
+      reportLang: "zh",
+      seeded: false
+    },
+    cases: [], items: []
+  };
+}
+
+/* ---------- IndexedDB ---------- */
+let DB = null;
+function openDB() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open("estate_inventory", 1);
+    r.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains("kv")) d.createObjectStore("kv");
+      if (!d.objectStoreNames.contains("ph")) d.createObjectStore("ph");
+    };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+function dbReq(store, mode, fn) {
+  return new Promise((res, rej) => {
+    const tx = DB.transaction(store, mode);
+    const st = tx.objectStore(store);
+    const q = fn(st);
+    if (q) { q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }
+    else tx.oncomplete = () => res(null);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+const dbGetKV = k => dbReq("kv", "readonly", st => st.get(k));
+const dbPutKV = (k, v) => dbReq("kv", "readwrite", st => st.put(v, k));
+const dbPutPh = rec => dbReq("ph", "readwrite", st => st.put(rec, rec.id));
+const dbGetPh = id => dbReq("ph", "readonly", st => st.get(id));
+const dbDelPh = id => dbReq("ph", "readwrite", st => st.delete(id));
+
+function saveSoon() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { dbPutKV("state", S).catch(() => { }); }, 350);
+}
+function saveNow() { return dbPutKV("state", S); }
+
+/* ---------- 哈希 ---------- */
+async function hashBuf(buf) {
+  try {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+      const h = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+  } catch (e) { }
+  let h1 = 0x811c9dc5, h2 = 0x1000193;
+  const u = new Uint8Array(buf);
+  for (let i = 0; i < u.length; i++) { h1 ^= u[i]; h1 = (h1 * 16777619) >>> 0; h2 = ((h2 << 5) - h2 + u[i]) >>> 0; }
+  return "fnv-" + h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+}
+
+/* ---------- 图片 ---------- */
+function loadImg(url) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+async function makeThumb(blob, max) {
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = await loadImg(url);
+    const sc = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.72);
+  } finally { URL.revokeObjectURL(url); }
+}
+async function addPhoto(file, meta) {
+  const buf = await file.arrayBuffer();
+  const hash = await hashBuf(buf);
+  const blob = new Blob([buf], { type: file.type || "image/jpeg" });
+  const thumb = await makeThumb(blob, 520);
+  const rec = {
+    id: uid("ph"), hash, bytes: buf.byteLength, mime: file.type || "image/jpeg",
+    ts: Date.now(), w: 0, h: 0, thumb, blob,
+    lat: geo ? geo.lat : null, lng: geo ? geo.lng : null, acc: geo ? geo.acc : null,
+    caseId: meta.caseId || null, zoneId: meta.zoneId || null
+  };
+  try { const im = await loadImg(URL.createObjectURL(blob)); rec.w = im.width; rec.h = im.height; } catch (e) { }
+  await dbPutPh(rec);
+  photoCache[rec.id] = { rec, url: URL.createObjectURL(blob) };
+  return rec.id;
+}
+async function getPh(id) {
+  if (photoCache[id]) return photoCache[id];
+  const rec = await dbGetPh(id);
+  if (!rec) return null;
+  photoCache[id] = { rec, url: URL.createObjectURL(rec.blob) };
+  return photoCache[id];
+}
+async function thumbOf(id) { const p = await getPh(id); return p ? p.rec.thumb : ""; }
+async function urlOf(id) { const p = await getPh(id); return p ? p.url : ""; }
+
+/* ---------- 地理 ---------- */
+function getGeo() {
+  return new Promise(res => {
+    if (!navigator.geolocation) return res(null);
+    navigator.geolocation.getCurrentPosition(
+      p => { geo = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy) }; res(geo); },
+      () => res(null), { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+    );
+  });
+}
+
+/* ---------- 查询 ---------- */
+const itemsOf = cid => S.items.filter(i => i.caseId === cid);
+const zonesOf = cid => (S.cases.find(c => c.id === cid) || {}).zones || [];
+const getCase = id => S.cases.find(c => c.id === id);
+const getItem = id => S.items.find(i => i.id === id);
+const getZone = (cid, zid) => zonesOf(cid).find(z => z.id === zid);
+const typeOf = id => CASE_TYPES.find(t => t.id === id) || CASE_TYPES[0];
+const statusOf = id => STATUS.find(t => t.id === id) || STATUS[0];
+const srcOf = id => SRC_TYPES.find(t => t.id === id) || SRC_TYPES[4];
+const condOf = id => CONDS.find(t => t.id === id) || CONDS[1];
+
+function caseStats(cid) {
+  const its = itemsOf(cid);
+  let fmv = 0, rcv = 0, acv = 0, noSrc = 0, unreviewed = 0, unreachable = 0;
+  its.forEach(i => {
+    fmv += num(i.fmv) || 0; rcv += num(i.rcv) || 0; acv += num(i.acv) || 0;
+    if (!i.source || i.source.type === "none" || (!i.source.ref && i.source.type !== "manual")) noSrc++;
+    if (!i.reviewedBy) unreviewed++;
+    if (i.unreachable) unreachable++;
+  });
+  return { n: its.length, fmv, rcv, acv, noSrc, unreviewed, unreachable };
+}
+function nextCode(cid, zid) {
+  const z = getZone(cid, zid); const zc = z ? z.code : "Z";
+  let mx = 0;
+  itemsOf(cid).filter(i => i.zoneId === zid).forEach(i => {
+    const m = /(\d+)$/.exec(i.code || "");
+    if (m) mx = Math.max(mx, parseInt(m[1], 10));
+  });
+  return "C-" + zc + "-" + String(mx + 1).padStart(4, "0");
+}
+
+/* ---------- 路由 ---------- */
+function parseHash() {
+  const h = location.hash.replace(/^#\/?/, "");
+  const p = h.split("/").filter(Boolean);
+  return { view: p[0] || "cases", a: p[1] || "", b: p[2] || "", c: p[3] || "" };
+}
+function go(h) { location.hash = h; }
+window.addEventListener("hashchange", () => { if (S) render(); });
+
+/* ---------- 通用组件 ---------- */
+function topBar(title, sub, back) {
+  $("#top").innerHTML =
+    (back ? `<button class="iconbtn" data-act="back" aria-label="返回">‹</button>` : "") +
+    `<div class="tt"><span>${esc(title)}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</div>` +
+    `<button class="iconbtn" data-act="goto" data-to="#/settings" aria-label="设置">⚙</button>`;
+}
+function tabs(active) {
+  const c = parseHash();
+  const cid = c.view === "case" || c.view === "zone" || c.view === "item" || c.view === "review" || c.view === "report" ? c.a : (S.cases[0] ? S.cases[0].id : "");
+  const T = [
+    ["cases", "▤", "案卷"], ["zone", "◉", "采集"], ["review", "✓", "复核"], ["report", "▦", "报告"], ["settings", "⚙", "设置"]
+  ];
+  $("#tabs").innerHTML = T.map(([k, ic, lb]) => {
+    const on = (k === "cases" && c.view === "cases") || (k === active);
+    const href = k === "cases" ? "#/cases" : (cid ? `#/${k}/${cid}` : "#/cases");
+    return `<button class="${on ? "on" : ""}" data-act="goto" data-to="${href}"><span class="ic">${ic}</span><span>${lb}</span></button>`;
+  }).join("");
+}
+function sheet(title, body, foot) {
+  $("#sheet").innerHTML = `<div class="grab"></div><div class="hd"><h3>${esc(title)}</h3><button class="btn ghost sm" data-act="closesheet">关闭</button></div>${body}${foot || ""}`;
+  $("#sheetwrap").classList.add("on");
+}
+function closeSheet() { $("#sheetwrap").classList.remove("on"); $("#sheet").innerHTML = ""; }
+
+/* ---------- 渲染入口 ---------- */
+async function render() {
+  const r = parseHash();
+  window.scrollTo(0, 0);
+  try {
+    if (r.view === "cases") await viewCases();
+    else if (r.view === "case") await viewCase(r.a);
+    else if (r.view === "zone") await viewZone(r.a, r.b);
+    else if (r.view === "item") await viewItem(r.a);
+    else if (r.view === "review") await viewReview(r.a);
+    else if (r.view === "report") await viewReport(r.a);
+    else if (r.view === "settings") await viewSettings();
+    else await viewCases();
+  } catch (e) {
+    console.error(e);
+    $("#app").innerHTML = `<div class="alert bad">页面渲染出错：${esc(e.message)}</div>`;
+  }
+}
+
+/* ============================================================
+   视图：案卷列表
+   ============================================================ */
+async function viewCases() {
+  topBar("遗产实物清点", "Estate Contents Inventory");
+  tabs("cases");
+  const plan = PLANS[S.settings.plan] || PLANS.firm;
+  const used = S.cases.length;
+  const over = used >= plan.limit;
+  let html = "";
+  html += `<div class="alert info">
+    <b>当前方案：${plan.zh}</b> · ${plan.price}<br>
+    <span class="tiny">已用 ${used} / ${plan.limit === 9999 ? "不限" : plan.limit} 个案卷。支付通道未接入，此处仅为计量演示。</span>
+  </div>`;
+  if (!S.cases.length) {
+    html += `<div class="empty"><div class="big">▤</div>还没有案卷。<br>先建一个案子，再进现场清点。</div>`;
+  } else {
+    html += `<h2>全部案卷</h2>`;
+    for (const c of S.cases.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))) {
+      const st = caseStats(c.id), s = statusOf(c.status);
+      html += `<div class="card tap" data-act="goto" data-to="#/case/${c.id}">
+        <div class="row between">
+          <div class="grow">
+            <div class="b" style="font-size:15px">${esc(c.no || "未编号")}</div>
+            <div class="mut small" style="margin-top:2px">${esc(c.address || "未填地址")}</div>
+          </div>
+          <span class="chip ${c.status === "issued" ? "ok" : c.status === "review" ? "warn" : "acc"}">${s.zh}</span>
+        </div>
+        <div class="row between" style="margin-top:10px">
+          <div class="tiny mut">${typeOf(c.type).zh}</div>
+          <div class="tiny mut"><b class="mono" style="color:var(--ink);font-size:13px">${money(st.fmv)}</b> · ${st.n} 件</div>
+        </div>
+      </div>`;
+    }
+  }
+  html += `<div class="grid g2" style="margin-top:8px">
+      <button class="btn pri wide" data-act="newcase" ${over ? "disabled" : ""}>＋ 新建案卷</button>
+      <button class="btn wide" data-act="demo">载入演示案卷</button>
+    </div>
+    <div class="tiny mut" style="margin-top:10px;text-align:center">数据只存在这台设备的浏览器里，不会上传。</div>`;
+  $("#app").innerHTML = html;
+}
+
+/* ============================================================
+   视图：案卷详情
+   ============================================================ */
+async function viewCase(cid) {
+  const c = getCase(cid);
+  if (!c) return go("#/cases");
+  const st = caseStats(cid), s = statusOf(c.status);
+  topBar(c.no || "案卷", c.address || "", true);
+  tabs("");
+  const idx = STATUS.findIndex(x => x.id === c.status);
+  let html = `<div class="card">
+    <div class="row between">
+      <div class="grow"><div class="b" style="font-size:17px">${esc(c.no || "未编号")}</div>
+        <div class="mut small">${typeOf(c.type).zh} · 基准日 ${esc(c.baseDate || "—")}</div></div>
+      <span class="chip ${c.status === "issued" ? "ok" : "acc"}">${s.zh}</span>
+    </div>
+    <div class="bar" style="margin:12px 0 6px"><i style="width:${Math.round((idx + 1) / STATUS.length * 100)}%"></i></div>
+    <div class="tiny mut">${STATUS.map((x, i) => `<span style="${i === idx ? "color:var(--accent);font-weight:700" : ""}">${x.zh}</span>`).join(" · ")}</div>
+  </div>`;
+
+  html += `<div class="card">
+    <div class="grid g3">
+      <div><div class="tiny mut">总现值 FMV</div><div class="b mono" style="font-size:17px">${money(st.fmv)}</div></div>
+      <div><div class="tiny mut">重置价 RCV</div><div class="b mono" style="font-size:17px">${money(st.rcv)}</div></div>
+      <div><div class="tiny mut">折旧后 ACV</div><div class="b mono" style="font-size:17px">${money(st.acv)}</div></div>
+    </div>
+    <div class="row" style="gap:6px;margin-top:12px;flex-wrap:wrap">
+      <span class="chip">${st.n} 件</span>
+      <span class="chip ${st.noSrc ? "bad" : "ok"}">无来源 ${st.noSrc}</span>
+      <span class="chip ${st.unreviewed ? "warn" : "ok"}">未复核 ${st.unreviewed}</span>
+      ${st.unreachable ? `<span class="chip warn">不可及 ${st.unreachable}</span>` : ""}
+    </div>
+  </div>`;
+
+  html += `<div class="row" style="gap:8px;margin-bottom:12px">
+    <button class="btn pri grow" data-act="addzone" data-cid="${cid}">＋ 添加房间</button>
+    <button class="btn grow" data-act="editcase" data-cid="${cid}">改信息</button>
+    <button class="btn grow" data-act="goto" data-to="#/report/${cid}">出报告</button>
+  </div>`;
+  const nx = STATUS[idx + 1];
+  if (nx) html += `<button class="btn wide" style="margin:0 0 14px" data-act="advance" data-cid="${cid}">推进到「${nx.zh}」</button>`;
+
+  html += `<h2>房间（${zonesOf(cid).length}）</h2>`;
+  if (!zonesOf(cid).length) {
+    html += `<div class="empty" style="padding:24px"><div class="big">◉</div>先拍一张房间全景作为锚点，<br>后面所有条目都挂在它下面。</div>`;
+  }
+  for (const z of zonesOf(cid)) {
+    const zs = itemsOf(cid).filter(i => i.zoneId === z.id);
+    const sum = zs.reduce((a, i) => a + (num(i.fmv) || 0), 0);
+    const anchor = z.anchor ? await getPh(z.anchor) : null;
+    html += `<div class="card tap" data-act="goto" data-to="#/zone/${cid}/${z.id}">
+      <div class="row" style="gap:12px">
+        ${anchor ? `<img src="${anchor.rec.thumb}" style="width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none">`
+        : `<div style="width:56px;height:56px;border-radius:10px;background:#eceff3;display:grid;place-items:center;flex:none;color:#9aa3b0">◉</div>`}
+        <div class="grow"><div class="b">${esc(z.name)}</div>
+          <div class="tiny mut">${zs.length} 件 · ${money(sum)}</div></div>
+        <div class="mut">›</div>
+      </div>
+    </div>`;
+  }
+  $("#app").innerHTML = html;
+}
+
+/* ============================================================
+   视图：房间采集
+   ============================================================ */
+async function viewZone(cid, zid) {
+  const c = getCase(cid); const z = getZone(cid, zid);
+  if (!c || !z) return go("#/cases");
+  topBar(z.name, c.no + " · " + itemsOf(cid).filter(i => i.zoneId === zid).length + " 件", true);
+  tabs("zone");
+  const its = itemsOf(cid).filter(i => i.zoneId === zid);
+  let html = "";
+  if (z.anchor) {
+    const u = await urlOf(z.anchor);
+    const p = photoCache[z.anchor];
+    html += `<div class="card" style="padding:0;overflow:hidden">
+      <img src="${u}" class="ph" style="border-radius:14px 14px 0 0;max-height:34vh">
+      <div style="padding:10px 12px"><div class="tiny mut">房间锚点 · ${dtm(p ? p.rec.ts : z.ts)}${p && p.rec.lat ? " · " + p.rec.lat.toFixed(4) + "," + p.rec.lng.toFixed(4) : ""}</div></div>
+    </div>`;
+  } else {
+    html += `<div class="alert warn">这间房还没有锚点照。先拍一张带门牌或房号的全景，报告里才能证明物品出处。</div>`;
+  }
+  html += `<div class="grid g2" style="margin-bottom:12px">
+    <button class="btn pri" data-act="cap" data-cid="${cid}" data-zid="${zid}">📷 拍照 / 导入</button>
+    <button class="btn" data-act="anchor" data-cid="${cid}" data-zid="${zid}">拍房间锚点</button>
+  </div>
+  <div class="row" style="gap:8px;margin-bottom:14px">
+    <button class="btn sm grow" data-act="voice" data-cid="${cid}" data-zid="${zid}">🎙 语音录一条</button>
+    <button class="btn sm grow" data-act="additem" data-cid="${cid}" data-zid="${zid}">＋ 手工新增</button>
+  </div>`;
+
+  if (!its.length) {
+    html += `<div class="empty"><div class="big">◉</div>这一间还空着。<br>点“拍照 / 导入”，一次可以导入多张。</div>`;
+  } else {
+    html += `<div class="igrid">`;
+    for (const it of its) {
+      const th = it.thumb || (it.photoId ? await thumbOf(it.photoId) : "");
+      html += `<div class="icard" data-act="goto" data-to="#/item/${it.id}">
+        ${th ? `<img src="${th}" class="thumb" style="border-radius:0">` : `<div class="thumb" style="border-radius:0;display:grid;place-items:center;color:#aab">无图</div>`}
+        <div class="meta">
+          <div class="c1"><span class="dot d-${it.conf}"></span> ${esc(it.code)}</div>
+          <div class="c2">${esc(it.desc || "待描述")}</div>
+          <div class="c1" style="margin-top:2px"><b style="color:var(--ink)">${money(it.fmv)}</b>${it.reviewedBy ? ' <span style="color:var(--ok)">✓</span>' : ""}</div>
+        </div></div>`;
+    }
+    html += `</div>`;
+  }
+  $("#app").innerHTML = html;
+}
+
+/* ============================================================
+   视图：条目编辑
+   ============================================================ */
+async function viewItem(iid) {
+  const it = getItem(iid);
+  if (!it) return go("#/cases");
+  const c = getCase(it.caseId); const z = getZone(it.caseId, it.zoneId);
+  topBar(it.code, (c.no || "") + (z ? " · " + z.name : ""), true);
+  tabs("");
+  const u = it.photoId ? await urlOf(it.photoId) : "";
+  const src = it.source || { type: "none", ref: "", ts: null, note: "" };
+  let html = "";
+
+  if (u) {
+    html += `<div class="card" style="padding:0;overflow:hidden">
+      <img src="${u}" class="ph" style="border-radius:14px 14px 0 0">
+      <div class="row" style="padding:8px 12px;gap:8px">
+        <button class="btn sm grow" data-act="split" data-iid="${it.id}">✂ 从这张图切出多件</button>
+        <button class="btn sm" data-act="rephoto" data-iid="${it.id}">重拍</button>
+      </div>
+    </div>`;
+  }
+
+  if (!it.source || it.source.type === "none") {
+    html += `<div class="alert bad">这件没有估值来源，报告会被拦下。填完价格后必须在下面选一个来源。</div>`;
+  }
+
+  html += `<div class="card">
+    <label class="f"><span class="lb">描述（品名 / 材质 / 特征）</span>
+      <textarea id="f_desc" placeholder="例：铜制台灯，一对，底座有磕碰">${esc(it.desc || "")}</textarea></label>
+    <div class="grid g2">
+      <label class="f"><span class="lb">品牌</span><input type="text" id="f_brand" value="${esc(it.brand || "")}"></label>
+      <label class="f"><span class="lb">型号</span><input type="text" id="f_model" value="${esc(it.model || "")}"></label>
+      <label class="f"><span class="lb">材质</span><input type="text" id="f_material" value="${esc(it.material || "")}"></label>
+      <label class="f"><span class="lb">年代</span><input type="text" id="f_era" value="${esc(it.era || "")}" placeholder="例：1950s"></label>
+      <label class="f"><span class="lb">数量</span><input type="number" id="f_qty" min="1" value="${esc(it.qty || 1)}"></label>
+      <label class="f"><span class="lb">成色</span><select id="f_cond">
+        ${CONDS.map(x => `<option value="${x.id}" ${it.condition === x.id ? "selected" : ""}>${x.zh}</option>`).join("")}
+      </select></label>
+    </div>
+  </div>`;
+
+  html += `<div class="card">
+    <div class="row between" style="margin-bottom:10px">
+      <div class="b">估值</div>
+      <span class="chip" style="background:#eef3ff;color:#1b3f9e">${S.settings.price.provider === "none" ? "未配置数据源" : "已配置：" + ({ ebay: "eBay 在售（代理）", discogs: "Discogs 估价（代理）", pricecharting: "PriceCharting", custom: "自定义接口" }[S.settings.price.provider] || S.settings.price.provider)}</span>
+    </div>
+    <div class="grid g3">
+      <label class="f"><span class="lb">FMV 现值</span><input type="number" id="f_fmv" value="${it.fmv == null ? "" : esc(it.fmv)}" placeholder="0"></label>
+      <label class="f"><span class="lb">RCV 重置</span><input type="number" id="f_rcv" value="${it.rcv == null ? "" : esc(it.rcv)}" placeholder="0"></label>
+      <label class="f"><span class="lb">ACV 折旧</span><input type="number" id="f_acv" value="${it.acv == null ? "" : esc(it.acv)}" placeholder="0"></label>
+    </div>
+    <div class="row" style="gap:8px;margin-bottom:10px">
+      <button class="btn sm grow" data-act="fetchprice" data-iid="${it.id}">查行情</button>
+      <button class="btn sm grow" data-act="dep" data-iid="${it.id}">按 5 年折旧算 ACV</button>
+    </div>
+    <label class="f"><span class="lb">置信度</span>
+      <div class="seg" id="seg_conf">
+        ${["A", "B", "C", "D"].map(k => `<button type="button" data-act="conf" data-v="${k}" class="${it.conf === k ? "on" : ""}">${k}</button>`).join("")}
+      </div>
+      <div class="tiny mut">A 有成交记录 · B 同类可比 · C 人工判断 · D 无法估值</div>
+    </label>
+    <label class="f"><span class="lb">来源类型（必填）</span>
+      <select id="f_srctype">
+        ${SRC_TYPES.map(x => `<option value="${x.id}" ${src.type === x.id ? "selected" : ""}>${x.zh}</option>`).join("")}
+      </select></label>
+    <label class="f"><span class="lb">来源凭证 / 链接 / 说明</span>
+      <input type="text" id="f_srcref" value="${esc(src.ref || "")}" placeholder="成交记录链接、拍卖行名称、申报单号"></label>
+    <label class="f"><span class="lb">盘点备注</span>
+      <input type="text" id="f_note" value="${esc(it.note || "")}" placeholder="位置、瑕疵、缺件"></label>
+    <label class="row" style="gap:8px;margin:6px 0 0">
+      <input type="checkbox" id="f_unreach" ${it.unreachable ? "checked" : ""} style="width:18px;height:18px">
+      <span class="small">无法估值 / 无法进入（进报告附录）</span>
+    </label>
+  </div>`;
+
+  if (it.adjust && it.adjust.length) {
+    html += `<div class="card"><div class="b small" style="margin-bottom:8px">估值调整记录</div>` +
+      it.adjust.map(a => `<div class="kv"><span class="k">${dtm(a.ts)} · ${esc(a.by || "—")}</span><span class="v">${money(a.from)} → ${money(a.to)}<br><span class="tiny mut">${esc(a.why || "")}</span></span></div>`).join("") + `</div>`;
+  }
+
+  const phRec = it.photoId ? await getPh(it.photoId) : null;
+  const phHash = phRec ? phRec.rec.hash.slice(0, 16) + "…" : "";
+  html += `<div class="alert info tiny">
+    作业人：${esc(it.operator || S.settings.operator || "未设置")} ·
+    复核人：${esc(it.reviewedBy || "未复核")}${it.reviewedAt ? "（" + dtm(it.reviewedAt) + "）" : ""}<br>
+    ID ${esc(it.id)} ${phHash ? "· 照片 " + esc(phHash) : ""}
+  </div>`;
+
+  html += `<div class="grid g2" style="margin-bottom:12px">
+    <button class="btn pri" data-act="saveitem" data-iid="${it.id}">保存</button>
+    <button class="btn danger" data-act="delitem" data-iid="${it.id}">删除</button>
+  </div>`;
+  $("#app").innerHTML = html;
+}
+
+/* ============================================================
+   视图：复核
+   ============================================================ */
+async function viewReview(cid) {
+  const c = getCase(cid);
+  if (!c) return go("#/cases");
+  topBar("复核队列", c.no, true);
+  tabs("review");
+  const its = itemsOf(cid).slice().sort((a, b) => (num(b.fmv) || 0) - (num(a.fmv) || 0));
+  const pending = its.filter(i => !i.reviewedBy);
+  const high = its.slice(0, 20).filter(i => !i.reviewedBy);
+  const must = new Set(high.map(i => i.id));
+  let html = `<div class="alert info">
+    <b>规则</b>：Top 20 高价值条目必须逐条复核，其余按 10% 抽检；作业人与复核人不能是同一个账号。
+    <br><span class="tiny">当前设备 作业人：${esc(S.settings.operator || c.operator || "未设置")} · 复核人：${esc(S.settings.reviewer || c.reviewer || "未设置")}</span>
+  </div>`;
+  if (!(S.settings.reviewer || c.reviewer)) html += `<div class="alert warn">还没设复核人。到「设置」里填复核人姓名，否则复核按钮会被拒绝。</div>`;
+  if (!pending.length) {
+    html += `<div class="empty"><div class="big">✓</div>这个案子所有条目都已复核。</div>`;
+  } else {
+    html += `<h2>待复核 ${pending.length} 件</h2>`;
+    for (const it of pending) {
+      const th = it.thumb || (it.photoId ? await thumbOf(it.photoId) : "");
+      html += `<div class="card">
+        <div class="row" style="gap:10px">
+          ${th ? `<img src="${th}" style="width:54px;height:54px;object-fit:cover;border-radius:9px;flex:none">` : `<div style="width:54px;height:54px;border-radius:9px;background:#eceff3;flex:none"></div>`}
+          <div class="grow">
+            <div class="b small">${esc(it.code)} · ${esc(it.desc || "待描述")}</div>
+            <div class="tiny mut"><span class="dot d-${it.conf}"></span> 置信度 ${it.conf} · ${srcOf(it.source ? it.source.type : "none").zh}${must.has(it.id) ? ' · <span style="color:var(--bad)">必检</span>' : ""}</div>
+          </div>
+          <div class="right"><b class="mono">${money(it.fmv)}</b></div>
+        </div>
+        <div class="row" style="gap:8px;margin-top:10px">
+          <button class="btn sm grow" data-act="goto" data-to="#/item/${it.id}">打开</button>
+          <button class="btn sm pri grow" data-act="approve" data-iid="${it.id}">复核通过</button>
+        </div>
+      </div>`;
+    }
+  }
+  $("#app").innerHTML = html;
+}
+
+/* ============================================================
+   视图：设置
+   ============================================================ */
+async function viewSettings() {
+  topBar("设置", "本机数据与出报口径");
+  tabs("settings");
+  const s = S.settings;
+  const plan = PLANS[s.plan] || PLANS.firm;
+  $("#app").innerHTML = `
+  <h2>作业人员</h2>
+  <div class="card">
+    <label class="f"><span class="lb">作业人（拍照与录入的名字）</span><input type="text" id="s_operator" value="${esc(s.operator)}"></label>
+    <label class="f"><span class="lb">复核人（不能与作业人相同）</span><input type="text" id="s_reviewer" value="${esc(s.reviewer)}"></label>
+    <button class="btn pri wide" data-act="savepeople">保存</button>
+  </div>
+
+  <h2>出具机构（白标）</h2>
+  <div class="card">
+    <label class="f"><span class="lb">机构名称</span><input type="text" id="s_firm" value="${esc(s.firm.name)}" placeholder="例：Smith &amp; Rowe LLP"></label>
+    <label class="f"><span class="lb">资质 / 执照号</span><input type="text" id="s_license" value="${esc(s.firm.license)}" placeholder="例：ASA Certified Appraiser #1234"></label>
+    <label class="f"><span class="lb">机构地址</span><input type="text" id="s_firmaddr" value="${esc(s.firm.address)}"></label>
+    <div class="row" style="gap:10px">
+      ${s.firm.logo ? `<img src="${s.firm.logo}" style="width:54px;height:54px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)">` : `<div style="width:54px;height:54px;border-radius:10px;background:#eceff3"></div>`}
+      <button class="btn sm" data-act="logo">上传 Logo</button>
+      ${s.firm.logo ? `<button class="btn sm ghost" data-act="clearlogo">清除</button>` : ""}
+    </div>
+    <button class="btn pri wide" style="margin-top:12px" data-act="savefirm">保存机构信息</button>
+  </div>
+
+  <h2>方案与计量</h2>
+  <div class="card">
+    <label class="f"><span class="lb">当前方案（支付未接入，仅供计量）</span>
+      <select id="s_plan">${Object.keys(PLANS).map(k => `<option value="${k}" ${s.plan === k ? "selected" : ""}>${PLANS[k].zh} · ${PLANS[k].price}</option>`).join("")}</select></label>
+    <div class="kv"><span class="k">已用案卷</span><span class="v">${S.cases.length} / ${plan.limit === 9999 ? "不限" : plan.limit}</span></div>
+    <button class="btn wide" style="margin-top:10px" data-act="saveplan">保存方案</button>
+  </div>
+
+  <h2>行情数据源（接真实 API）</h2>
+  <div class="card">
+    <div class="alert ${s.price.provider === "none" ? "warn" : "ok"} tiny">
+      ${s.price.provider === "none"
+      ? "未配置。所有条目都需要手工填价并注明来源——系统不会生成任何虚构估价。"
+      : "已配置：" + esc(s.price.provider) + "。查询失败时保持为空，不回落猜测值。"}
+    </div>
+    <label class="f"><span class="lb">服务商</span>
+      <select id="s_provider">
+        <option value="none" ${s.price.provider === "none" ? "selected" : ""}>不接入（手工填价）</option>
+        <option value="ebay" ${s.price.provider === "ebay" ? "selected" : ""}>eBay 在售区间（经自建代理）</option>
+        <option value="discogs" ${s.price.provider === "discogs" ? "selected" : ""}>Discogs 成交估价（黑胶/唱片，经同一代理）</option>
+        <option value="pricecharting" ${s.price.provider === "pricecharting" ? "selected" : ""}>PriceCharting API</option>
+        <option value="custom" ${s.price.provider === "custom" ? "selected" : ""}>自定义 JSON 接口</option>
+      </select></label>
+    <label class="f"><span class="lb">接口地址（eBay 代理时填 Worker 地址）</span><input type="text" id="s_pendpoint" value="${esc(s.price.endpoint)}" placeholder="留空使用内置地址 ${DEFAULT_ENDPOINT}"></label>
+    <label class="f"><span class="lb">API Token / Key（可选，代理自校验时用）</span><input type="password" id="s_pkey" value="${esc(s.price.key)}" placeholder="存在本机，不上传"></label>
+    ${s.price.provider === "discogs" && !(s.price.dtoken || "").trim() ? `<div class="alert warn tiny" style="margin-bottom:8px">选 Discogs 但没填 Token 时，请求会走代理，而代理出口被 Discogs 按 IP 限流（429）。把下面这格的 Token 填上，就改走浏览器直连。</div>` : ""}
+    <label class="f"><span class="lb">Discogs Token（选 Discogs 时填，浏览器直连用）</span><input type="password" id="s_dtoken" value="${esc(s.price.dtoken || "")}" placeholder="只存本机；不填就走代理"></label>
+    <div class="tiny mut" style="margin-bottom:10px">返回值兼容两种：eBay 原样 {"itemSummaries":[{"price":{"value":12}}]}，或归一化 {"low":12,"high":40,"count":18,"source":"eBay active"}。两者都取不到有效价格即判为无数据。</div>
+    <button class="btn pri wide" data-act="saveprice">保存数据源</button>
+    <div class="grid g2" style="margin-top:8px">
+      <button class="btn" data-act="wizard">接入向导</button>
+      <button class="btn" data-act="testconn">测试连接</button>
+    </div>
+    <div class="tiny mut" style="margin-top:8px">地址留空就用内置的默认代理（已部署、自带 6 小时缓存），直接选 eBay 或 Discogs 即可；密钥只存在你的 Worker 里，本机只存地址。Discogs 若在上面的 Token 里填了自己的 token，则直接从浏览器调 Discogs（Cloudflare 出口会被 Discogs 按 IP 限流 429，直连可绕开）；不填就走 Worker 代理。</div>
+  </div>
+
+  <h2>免费数据源对照（2026-12 核实）</h2>
+  <div class="card">
+    <table class="t">
+      <tr><th>来源</th><th>价格</th><th>给你什么</th></tr>
+      <tr><td><span>eBay Browse API</span></td><td><span>免费 5,000 次/天</span></td><td><span>在售价区间，<b>无成交价</b></span></td></tr>
+      <tr><td><span>eBay Product Research</span></td><td><span>免费（需卖家账号）</span></td><td><span>近 3 年真实成交价，<b>只有网页，无 API</b></span></td></tr>
+      <tr><td><span>Discogs API</span></td><td><span>免费（Token）</span></td><td><span>唱片/CD 行情与价格建议</span></td></tr>
+      <tr><td><span>Numista API</span></td><td><span>免费 2,000 次/月</span></td><td><span>钱币按品相的价格估算</span></td></tr>
+      <tr><td><span>eBay Marketplace Insights</span></td><td><span>免费但不对新用户开放</span></td><td><span>90 天成交明细，申请基本被拒</span></td></tr>
+    </table>
+    <div class="alert warn tiny" style="margin:12px 0 0">
+      <b>为什么不能把密钥写进网页</b>：eBay 要 client secret 换 token，写在页面里等于公开。所以走一个免费额度足够的中转（Cloudflare Worker 免费 10 万次/天）替你保管密钥、转成一行 JSON，本机只填这个地址。
+    </div>
+  </div>
+
+  <h2>报告语言</h2>
+  <div class="card">
+    <div class="seg" id="seg_lang">
+      ${[["zh", "中文"], ["en", "English"], ["bi", "中英对照"]].map(([k, v]) => `<button data-act="rlang" data-v="${k}" class="${s.reportLang === k ? "on" : ""}">${v}</button>`).join("")}
+    </div>
+    <div class="tiny mut">报告正文与表头按此语言出具；明细描述保持原样。</div>
+  </div>
+
+  <h2>数据</h2>
+  <div class="card">
+    <div class="kv"><span class="k">案卷 / 条目</span><span class="v">${S.cases.length} / ${S.items.length}</span></div>
+    <div class="kv"><span class="k">存储位置</span><span class="v">本机 IndexedDB</span></div>
+    <div class="grid g2" style="margin-top:12px">
+      <button class="btn" data-act="backup">导出备份 JSON</button>
+      <button class="btn" data-act="restore">导入备份</button>
+    </div>
+    <button class="btn wide" style="margin-top:10px" data-act="importcsv">导入条目 CSV（Estateably 映射）</button>
+    <button class="btn danger wide" style="margin-top:10px" data-act="wipe">清空全部数据</button>
+  </div>
+
+  <div class="alert warn tiny" style="margin-top:14px">
+    <b>已知限制</b>：网页版无法注册离线 Service Worker，首次打开需联网；照片按上传原文件留存并计算哈希，PDF 通过系统打印生成；支付通道未接入；自动查到的 eBay 价是在售价，只能定 C 级，成交价仍需人工核。
+  </div>
+  <div class="tiny mut" style="text-align:center;margin:16px 0 8px">v0.1.9 · 本机存储 · 不上传</div>`;
+}
+
+/* ============================================================
+   视图：报告
+   ============================================================ */
+async function viewReport(cid) {
+  const c = getCase(cid);
+  if (!c) return go("#/cases");
+  topBar("报告", c.no, true);
+  tabs("report");
+  const st = caseStats(cid);
+  const lang = S.settings.reportLang || "zh";
+  const L = (zh, en) => lang === "en" ? en : lang === "bi" ? `${zh}<span class="en">${en}</span>` : zh;
+  const issues = [];
+  const badOnes = itemsOf(cid).filter(i => !i.source || i.source.type === "none" || (!i.source.ref && i.source.type !== "manual"));
+  if (!st.n) issues.push("案卷还没有任何条目。");
+  if (st.noSrc) issues.push(`有 ${st.noSrc} 件没有估值来源，报告不能出具。`);
+  const itHtml = [];
+  for (const it of itemsOf(cid)) {
+    const th = it.photoId ? await thumbOf(it.photoId) : "";
+    const zone = getZone(cid, it.zoneId);
+    itHtml.push(`<tr>
+      <td><span>${esc(it.code)}</span></td>
+      <td class="thumbs"><span>${th ? `<img src="${th}">` : "—"}</span></td>
+      <td><span>${esc(it.desc || "—")}${it.brand ? " · " + esc(it.brand) : ""}${it.material ? " · " + esc(it.material) : ""}${it.era ? " · " + esc(it.era) : ""}</span></td>
+      <td><span>${esc(zone ? zone.name.split(" ")[0] : "—")}</span></td>
+      <td class="right"><span>${esc(it.qty || 1)}</span></td>
+      <td><span>${condOf(it.condition).zh}</span></td>
+      <td class="right"><span>${money(it.fmv)}</span></td>
+      <td class="right"><span>${money(it.rcv)}</span></td>
+      <td class="right"><span>${money(it.acv)}</span></td>
+      <td><span>${it.conf}</span></td>
+      <td><span>${esc(srcOf(it.source ? it.source.type : "none").zh)}</span></td>
+    </tr>`);
+  }
+  const zones = zonesOf(cid);
+  const catRows = zones.map(z => {
+    const zs = itemsOf(cid).filter(i => i.zoneId === z.id);
+    return `<tr><td><span>${esc(z.name)}</span></td><td class="right"><span>${zs.length}</span></td>
+      <td class="right"><span>${money(zs.reduce((a, i) => a + (num(i.fmv) || 0), 0))}</span></td>
+      <td class="right"><span>${money(zs.reduce((a, i) => a + (num(i.rcv) || 0), 0))}</span></td></tr>`;
+  }).join("");
+  const top = itemsOf(cid).slice().sort((a, b) => (num(b.fmv) || 0) - (num(a.fmv) || 0)).slice(0, 20);
+  let topHtml = "";
+  for (const it of top) {
+    const th = it.photoId ? await thumbOf(it.photoId) : "";
+    topHtml += `<tr><td><span>${esc(it.code)}</span></td><td class="thumbs"><span>${th ? `<img src="${th}">` : "—"}</span></td>
+      <td><span>${esc(it.desc || "—")}</span></td><td class="right"><span>${money(it.fmv)}</span></td>
+      <td><span>${esc(it.source && it.source.ref ? it.source.ref : "—")}</span></td></tr>`;
+  }
+  const unreach = itemsOf(cid).filter(i => i.unreachable);
+  const adjust = [];
+  itemsOf(cid).forEach(i => (i.adjust || []).forEach(a => adjust.push({ ...a, code: i.code })));
+  const firm = S.settings.firm;
+
+  let html = `<div class="alert no-print ${issues.length ? "bad" : "ok"}">
+    ${issues.length ? "<b>还不能出具</b><br>" + issues.map(x => "· " + esc(x)).join("<br>")
+      + (badOnes.length ? `<div style="margin-top:8px" class="no-print">${badOnes.slice(0, 12).map(i => `<a href="#/item/${i.id}" style="display:inline-block;margin:3px 4px 0 0;padding:2px 7px;background:#fff;border:1px solid #f0cdc9;border-radius:7px;font-size:11px;color:#8f2a1f">${esc(i.code)}</a>`).join("")}${badOnes.length > 12 ? " …共 " + badOnes.length + " 件" : ""}</div>` : "")
+      : "<b>可以出具</b>：所有条目都有来源。"}
+  </div>
+  <div class="row no-print" style="gap:8px;margin-bottom:12px">
+    <button class="btn pri grow" data-act="print">打印 / 存为 PDF</button>
+    <button class="btn grow" data-act="csv" data-cid="${cid}">导出 CSV</button>
+  </div>
+
+  <div class="report">
+    <div class="row between" style="align-items:flex-start">
+      <div>
+        ${firm.logo ? `<img src="${firm.logo}" style="height:38px;margin-bottom:8px">` : ""}
+        <h1>${L("实物资产清点与估值报告", "Contents Inventory & Valuation Report")}</h1>
+        <div class="rsub">${esc(firm.name || "")}${firm.name ? " · " : ""}${esc(c.no || "")}</div>
+      </div>
+      <div class="rsub" style="text-align:right">${esc(c.baseDate || todayStr())}<br>${esc(st.n + " items")}</div>
+    </div>
+
+    <h2>1 ${L("委托与用途", "Engagement & Purpose")}</h2>
+    <div class="rkv"><b>${L("委托人", "Client")}</b><span>${esc(c.client || "—")}</span></div>
+    <div class="rkv"><b>${L("标的地址", "Subject premises")}</b><span>${esc(c.address || "—")}</span></div>
+    <div class="rkv"><b>${L("报告用途", "Intended use")}</b><span>${esc(typeOf(c.type).zh)}</span></div>
+    <div class="rkv"><b>${L("估值基准日", "Valuation date")}</b><span>${esc(c.baseDate || "—")}</span></div>
+    <div class="rkv"><b>${L("报告编号", "Report no.")}</b><span>R-${esc((c.id || "").slice(-6).toUpperCase())}</span></div>
+
+    <h2>2 ${L("估值方法", "Methodology")}</h2>
+    <p>${L("本报告以逐件实地清点为基础，按房间分区编号，逐件记录品名、数量、成色与照片。",
+      "This report is based on item-by-item physical inventory, numbered by room, recording description, quantity, condition and photographs.")}</p>
+    <p>${L("每件列示三种口径：FMV（基准日公允市价，依据真实成交记录或评估人判断）；RCV（重置成本）；ACV（按品类折旧后的实际现金价值）。",
+      "Three bases are shown per item: FMV (fair market value at the valuation date, from completed sales or appraiser judgment); RCV (replacement cost); ACV (actual cash value after depreciation).")}</p>
+    <p>${L("价格来源逐条记录；未取得可靠来源的条目不计入估值，另列附录。",
+      "The source of each value is recorded. Items without a reliable source are excluded from the valuation and listed in the appendix.")}</p>
+
+    <h2>3 ${L("假设与限制", "Assumptions & Limiting Conditions")}</h2>
+    <p>${L("本报告为非正式鉴定意见，不构成对真伪、年代或作者的鉴定结论；不适用于税务申报或慈善捐赠抵扣所需的合格评估。",
+      "This is not a formal appraisal. It does not authenticate authorship, origin or age, and is not a qualified appraisal for tax or charitable contribution purposes.")}</p>
+    <p>${L("估值基于清点当日可见状态，未拆解、未检测内部结构；不可进入区域与无法估值条目已在附录列明。",
+      "Values reflect the visible condition on the date of inventory. No item was disassembled or internally tested. Inaccessible areas are listed in the appendix.")}</p>
+
+    <h2>4 ${L("汇总", "Summary")}</h2>
+    <div class="rkv"><b>${L("条目数", "Item count")}</b><span>${st.n}</span></div>
+    <div class="rkv"><b>${L("FMV 合计", "Total FMV")}</b><span>${money(st.fmv)}</span></div>
+    <div class="rkv"><b>${L("RCV 合计", "Total RCV")}</b><span>${money(st.rcv)}</span></div>
+    <div class="rkv"><b>${L("ACV 合计", "Total ACV")}</b><span>${money(st.acv)}</span></div>
+    <table>
+      <tr><th>${L("房间", "Room")}</th><th class="right">${L("件数", "Items")}</th><th class="right">FMV</th><th class="right">RCV</th></tr>
+      ${catRows || `<tr><td colspan="4">—</td></tr>`}
+    </table>
+
+    <h2>5 ${L("明细", "Schedule of Contents")}</h2>
+    <div class="tscroll"><table>
+      <colgroup>
+        <col style="width:13%"><col style="width:6%"><col style="width:23%"><col style="width:8%">
+        <col style="width:5%"><col style="width:6%"><col style="width:8%"><col style="width:8%">
+        <col style="width:8%"><col style="width:5%"><col style="width:10%">
+      </colgroup>
+      <tr>
+        <th>${L("编号", "No.")}</th><th>${L("照片", "Photo")}</th><th>${L("描述", "Description")}</th>
+        <th>${L("房间", "Room")}</th><th class="right">${L("数量", "Qty")}</th><th>${L("成色", "Cond.")}</th>
+        <th class="right">FMV</th><th class="right">RCV</th><th class="right">ACV</th>
+        <th>${L("置信", "Conf.")}</th><th>${L("来源", "Source")}</th>
+      </tr>
+      ${itHtml.join("") || `<tr><td colspan="11">—</td></tr>`}
+    </table></div>
+
+    <h2>6 ${L("高价值条目", "Highest Value Items")}</h2>
+    <table>
+      <tr><th>${L("编号", "No.")}</th><th>${L("照片", "Photo")}</th><th>${L("描述", "Description")}</th><th class="right">FMV</th><th>${L("来源凭证", "Evidence")}</th></tr>
+      ${topHtml || `<tr><td colspan="5">—</td></tr>`}
+    </table>
+
+    <h2>7 ${L("未估值与不可及", "Unvalued & Inaccessible")}</h2>
+    ${unreach.length ? `<table><tr><th>${L("编号", "No.")}</th><th>${L("描述", "Description")}</th><th>${L("说明", "Note")}</th></tr>
+      ${unreach.map(i => `<tr><td><span>${esc(i.code)}</span></td><td><span>${esc(i.desc || "—")}</span></td><td><span>${esc(i.note || "无法估值")}</span></td></tr>`).join("")}</table>`
+      : `<p>${L("无。所有登记区域均可进入并已完成估值。", "None. All registered areas were accessible and valued.")}</p>`}
+
+    <h2>8 ${L("估值调整记录", "Adjustment Log")}</h2>
+    ${adjust.length ? `<table><tr><th>${L("条目", "Item")}</th><th>${L("时间", "Time")}</th><th>${L("操作人", "By")}</th><th>${L("调整", "Change")}</th><th>${L("理由", "Reason")}</th></tr>
+      ${adjust.map(a => `<tr><td><span>${esc(a.code)}</span></td><td><span>${dtm(a.ts)}</span></td><td><span>${esc(a.by || "—")}</span></td><td><span>${money(a.from)} → ${money(a.to)}</span></td><td><span>${esc(a.why || "—")}</span></td></tr>`).join("")}</table>`
+      : `<p>${L("无调整。", "No adjustments.")}</p>`}
+
+    <h2>9 ${L("证据索引", "Evidence Index")}</h2>
+    <div class="tscroll"><table>
+      <tr><th>${L("照片编号", "Photo")}</th><th>${L("对应条目", "Item")}</th><th>${L("拍摄时间", "Captured")}</th><th>${L("定位", "GPS")}</th><th>${L("文件哈希", "SHA-256")}</th></tr>
+      ${await evidenceRows(cid)}
+    </table></div>
+
+    <h2>10 ${L("签署", "Certification")}</h2>
+    <p>${L("本人确认以上清点为实地逐件记录，所列来源与调整记录真实完整。",
+      "I certify that the inventory above was recorded item by item on site, and that the sources and adjustments listed are true and complete.")}</p>
+    <div class="sig">
+      <div><div class="sigline">${L("作业人", "Prepared by")}：${esc(c.operator || S.settings.operator || "")}<br>${L("日期", "Date")}：${todayStr()}</div></div>
+      <div><div class="sigline">${L("复核人", "Reviewed by")}：${esc(c.reviewer || S.settings.reviewer || "")}<br>${L("日期", "Date")}：${todayStr()}</div></div>
+    </div>
+    <div class="sig"><div><div class="sigline">${L("委托人确认", "Client acknowledgment")}</div></div>
+      <div><div class="sigline">${esc(firm.name || "")}${firm.license ? " · " + esc(firm.license) : ""}</div></div></div>
+  </div>`;
+  $("#app").innerHTML = html;
+}
+
+async function evidenceRows(cid) {
+  const its = itemsOf(cid);
+  const rows = [];
+  for (const it of its) {
+    if (!it.photoId) continue;
+    const p = await getPh(it.photoId);
+    if (!p) continue;
+    rows.push(`<tr><td><span>${esc(p.rec.id.slice(-8))}</span></td><td><span>${esc(it.code)}</span></td>
+      <td><span>${dtm(p.rec.ts)}</span></td>
+      <td><span>${p.rec.lat ? p.rec.lat.toFixed(4) + ", " + p.rec.lng.toFixed(4) : "—"}</span></td>
+      <td style="font-size:8.5px;word-break:break-all"><span>${esc(p.rec.hash)}</span></td></tr>`);
+  }
+  return rows.join("") || `<tr><td colspan="5">—</td></tr>`;
+}
+
+/* ============================================================
+   交互
+   ============================================================ */
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+
+  if (act === "goto") { go(el.dataset.to); return; }
+  if (act === "back") { history.length > 1 ? history.back() : go("#/cases"); return; }
+  if (act === "closesheet") { closeSheet(); return; }
+
+  if (act === "newcase") { openCaseForm(); return; }
+  if (act === "editcase") { openCaseForm(el.dataset.cid); return; }
+  if (act === "addzone") { openZoneForm(el.dataset.cid); return; }
+  if (act === "case_save") { await saveCaseForm(el.dataset.cid, el.dataset.id); return; }
+  if (act === "zone_save") { await saveZoneForm(el.dataset.cid); return; }
+  if (act === "cvclear") { if (window._split) { window._split.rects.length = 0; window._split.draw(); } return; }
+  if (act === "cvok") { await commitSplit(); return; }
+
+  if (act === "cap") {
+    pendingCapture = { cid: el.dataset.cid, zid: el.dataset.zid, anchor: false };
+    $("#fileIn").value = ""; $("#fileIn").click(); return;
+  }
+  if (act === "anchor") {
+    pendingCapture = { cid: el.dataset.cid, zid: el.dataset.zid, anchor: true };
+    $("#fileIn").value = ""; $("#fileIn").click(); return;
+  }
+  if (act === "rephoto") {
+    const it = getItem(el.dataset.iid);
+    pendingCapture = { cid: it.caseId, zid: it.zoneId, replace: it.id };
+    $("#fileIn").value = ""; $("#fileIn").click(); return;
+  }
+  if (act === "additem") {
+    const cid = el.dataset.cid, zid = el.dataset.zid;
+    const it = newItem(cid, zid);
+    await saveNow();
+    go("#/item/" + it.id);
+    return;
+  }
+  if (act === "voice") { startVoice(el.dataset.cid, el.dataset.zid); return; }
+
+  if (act === "saveitem") { await saveItemForm(el.dataset.iid); return; }
+  if (act === "delitem") {
+    const it = getItem(el.dataset.iid);
+    if (!confirmBox("删除这件？照片会一并从本机移除。")) return;
+    if (it.photoId && !S.items.some(x => x.photoId === it.photoId && x.id !== it.id)) { await dbDelPh(it.photoId); delete photoCache[it.photoId]; }
+    S.items = S.items.filter(x => x.id !== it.id);
+    await saveNow(); toast("已删除"); go("#/zone/" + it.caseId + "/" + it.zoneId); return;
+  }
+  if (act === "conf") {
+    $$("#seg_conf button").forEach(b => b.classList.remove("on"));
+    el.classList.add("on");
+    el.dataset.sel = "1";
+    return;
+  }
+  if (act === "dep") {
+    const it = getItem(el.dataset.iid);
+    const fmv = num($("#f_fmv").value);
+    if (fmv == null) return toast("先填 FMV");
+    const acv = Math.round(fmv * 0.5);
+    $("#f_acv").value = acv;
+    toast("按 5 年直线折旧估为 FMV 的 50%，可手改");
+    return;
+  }
+  if (act === "fetchprice") { await fetchPrice(el.dataset.iid); return; }
+  if (act === "split") { openSplit(el.dataset.iid); return; }
+
+  if (act === "approve") {
+    const it = getItem(el.dataset.iid);
+    const cc = getCase(it.caseId);
+    const rv = S.settings.reviewer || (cc && cc.reviewer) || "";
+    if (!rv) return toast("先到设置里填复核人");
+    if (rv === (it.operator || S.settings.operator)) return toast("复核人不能与作业人相同");
+    if (!it.source || it.source.type === "none") return toast("这件没有来源，不能复核通过");
+    it.reviewedBy = rv; it.reviewedAt = Date.now();
+    await saveNow(); render(); toast("已复核"); return;
+  }
+  if (act === "advance") {
+    const c = getCase(el.dataset.cid);
+    const i = STATUS.findIndex(x => x.id === c.status);
+    const nx = STATUS[i + 1];
+    if (!nx) return toast("已是最后一步");
+    const st = caseStats(c.id);
+    if (nx.id === "issue" && st.noSrc) return toast("还有 " + st.noSrc + " 件没有估值来源，不能出具");
+    if (nx.id === "issue" && st.unreviewed) return toast("还有 " + st.unreviewed + " 件未复核");
+    c.status = nx.id;
+    await saveNow(); render(); toast("已推进到「" + nx.zh + "」"); return;
+  }
+
+  if (act === "savepeople") {
+    const op = $("#s_operator").value.trim(), rv = $("#s_reviewer").value.trim();
+    if (op && rv && op === rv) return toast("作业人与复核人不能同名");
+    S.settings.operator = op; S.settings.reviewer = rv;
+    await saveNow(); toast("已保存"); return;
+  }
+  if (act === "savefirm") {
+    S.settings.firm.name = $("#s_firm").value.trim();
+    S.settings.firm.license = $("#s_license").value.trim();
+    S.settings.firm.address = $("#s_firmaddr").value.trim();
+    await saveNow(); toast("已保存"); return;
+  }
+  if (act === "logo") { $("#logoIn").value = ""; $("#logoIn").click(); return; }
+  if (act === "clearlogo") { S.settings.firm.logo = ""; await saveNow(); render(); return; }
+  if (act === "saveplan") { S.settings.plan = $("#s_plan").value; await saveNow(); toast("已保存"); render(); return; }
+  if (act === "saveprice") {
+    S.settings.price.provider = $("#s_provider").value;
+    S.settings.price.key = $("#s_pkey").value.trim();
+    S.settings.price.endpoint = $("#s_pendpoint").value.trim();
+    if ($("#s_dtoken")) S.settings.price.dtoken = $("#s_dtoken").value.trim();
+    await saveNow(); toast("已保存"); render(); return;
+  }
+  if (act === "wizard") { openWizard(); return; }
+  if (act === "testconn") { await testConn(); return; }
+  if (act === "copyworker") {
+    const code = ($("#workerSrc").textContent || "").trim();
+    try {
+      await navigator.clipboard.writeText(code);
+      toast("代码已复制");
+    } catch (e) {
+      const pre = $("#wcode");
+      if (pre) {
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const s2 = window.getSelection(); s2.removeAllRanges(); s2.addRange(r);
+        toast("已选中，长按复制");
+      }
+    }
+    return;
+  }
+  if (act === "rlang") { S.settings.reportLang = el.dataset.v; await saveNow(); render(); return; }
+
+  if (act === "print") { window.print(); return; }
+  if (act === "csv") { exportCSV(el.dataset.cid); return; }
+  if (act === "backup") { backupJSON(); return; }
+  if (act === "restore") { restoreJSON(); return; }
+  if (act === "importcsv") { importCSV(); return; }
+  if (act === "wipe") {
+    if (!confirmBox("清空全部案卷、条目和照片？不可恢复。")) return;
+    indexedDB.deleteDatabase("estate_inventory");
+    location.reload(); return;
+  }
+  if (act === "demo") { await seedDemo(); return; }
+});
+
+/* ---------- 建案 / 建房间 ---------- */
+function openCaseForm(cid) {
+  const c = cid ? getCase(cid) : {
+    id: uid("cs"), type: "probate", no: "", client: "", address: "", baseDate: todayStr(),
+    purpose: "", operator: S.settings.operator || "", reviewer: S.settings.reviewer || "",
+    status: "intake", createdAt: Date.now(), zones: [], notes: ""
+  };
+  sheet(cid ? "修改案卷" : "新建案卷", `
+    <label class="f"><span class="lb">案卷类型</span><select id="c_type">
+      ${CASE_TYPES.map(t => `<option value="${t.id}" ${c.type === t.id ? "selected" : ""}>${t.zh}</option>`).join("")}
+    </select></label>
+    <label class="f"><span class="lb">案号 / 案卷编号</span><input type="text" id="c_no" value="${esc(c.no)}" placeholder="例：2026-PRB-0418"></label>
+    <label class="f"><span class="lb">委托人（律所 / 执行人）</span><input type="text" id="c_client" value="${esc(c.client)}"></label>
+    <label class="f"><span class="lb">标的地址</span><input type="text" id="c_addr" value="${esc(c.address)}"></label>
+    <label class="f"><span class="lb">估值基准日</span><input type="date" id="c_date" value="${esc(c.baseDate)}"></label>
+    <div class="grid g2">
+      <label class="f"><span class="lb">作业人</span><input type="text" id="c_op" value="${esc(c.operator)}"></label>
+      <label class="f"><span class="lb">复核人</span><input type="text" id="c_rv" value="${esc(c.reviewer)}"></label>
+    </div>
+    <button class="btn pri wide" data-act="case_save" data-cid="${cid || ""}" data-id="${c.id}">${cid ? "保存" : "建立案卷"}</button>
+  `);
+}
+
+async function saveCaseForm(cid, id) {
+  const data = {
+    type: $("#c_type").value, no: $("#c_no").value.trim(), client: $("#c_client").value.trim(),
+    address: $("#c_addr").value.trim(), baseDate: $("#c_date").value,
+    operator: $("#c_op").value.trim(), reviewer: $("#c_rv").value.trim()
+  };
+  if (!data.no) return toast("案号必填");
+  let c = cid ? getCase(cid) : null;
+  if (!c) {
+    const plan = PLANS[S.settings.plan] || PLANS.firm;
+    if (S.cases.length >= plan.limit) return toast("已达当前方案案卷上限");
+    c = { id: id, status: "intake", createdAt: Date.now(), zones: [], notes: "" };
+    S.cases.push(c);
+  }
+  Object.assign(c, data);
+  await saveNow(); closeSheet(); toast("已保存"); go("#/case/" + c.id); render();
+}
+
+function openZoneForm(cid) {
+  sheet("添加房间", `
+    <label class="f"><span class="lb">房间名称</span><input type="text" id="z_name" placeholder="例：主卧 Master" list="roomlist">
+      <datalist id="roomlist">${ROOMS.map(r => `<option value="${r}">`).join("")}</datalist>
+    </label>
+    <label class="f"><span class="lb">房间代号（用于编号）</span><input type="text" id="z_code" placeholder="例：MB" maxlength="4"></label>
+    <div class="alert info tiny">建好后先拍一张房间锚点照，后续条目都挂在它下面。</div>
+    <button class="btn pri wide" data-act="zone_save" data-cid="${cid}">添加</button>
+  `);
+}
+
+async function saveZoneForm(cid) {
+  const name = $("#z_name").value.trim();
+  if (!name) return toast("房间名必填");
+  const code = ($("#z_code").value.trim() || name.slice(0, 2)).toUpperCase();
+  const c = getCase(cid);
+  c.zones = c.zones || [];
+  c.zones.push({ id: uid("zn"), name, code, anchor: null, ts: null });
+  if (c.status === "intake") c.status = "capture";
+  await saveNow(); closeSheet(); render(); toast("已添加");
+}
+
+/* ---------- 条目 ---------- */
+function newItem(cid, zid, photoId) {
+  const z = getZone(cid, zid);
+  const it = {
+    id: uid("it"), caseId: cid, zoneId: zid, code: nextCode(cid, zid),
+    photoId: photoId || null, desc: "", brand: "", model: "", material: "", era: "",
+    qty: 1, condition: "good", fmv: null, rcv: null, acv: null,
+    conf: "C", source: { type: "none", ref: "", ts: null, note: "" },
+    operator: S.settings.operator || "", reviewedBy: "", reviewedAt: null,
+    adjust: [], note: "", unreachable: false, createdAt: Date.now()
+  };
+  S.items.push(it); saveSoon();
+  return it;
+}
+
+async function saveItemForm(iid) {
+  const it = getItem(iid);
+  if (!it) return;
+  const oldFmv = it.fmv;
+  it.desc = $("#f_desc").value.trim();
+  it.brand = $("#f_brand").value.trim();
+  it.model = $("#f_model").value.trim();
+  it.material = $("#f_material").value.trim();
+  it.era = $("#f_era").value.trim();
+  it.qty = Math.max(1, parseInt($("#f_qty").value || "1", 10));
+  it.condition = $("#f_cond").value;
+  it.fmv = num($("#f_fmv").value);
+  it.rcv = num($("#f_rcv").value);
+  it.acv = num($("#f_acv").value);
+  const sel = $("#seg_conf button.on");
+  it.conf = sel ? sel.dataset.v : it.conf;
+  const srcType = $("#f_srctype").value;
+  const ref = $("#f_srcref").value.trim();
+  it.source = { type: srcType, ref, ts: srcType === "none" ? null : (it.source && it.source.ts) || Date.now(), note: "" };
+  it.note = $("#f_note").value.trim();
+  it.unreachable = $("#f_unreach").checked;
+  if (!it.operator) it.operator = S.settings.operator || "";
+  if (oldFmv != null && it.fmv != null && oldFmv !== it.fmv) {
+    it.adjust = it.adjust || [];
+    it.adjust.push({ from: oldFmv, to: it.fmv, why: "现场修正", by: S.settings.operator || "—", ts: Date.now() });
+  }
+  if (srcType === "none") {
+    // 允许保存，但报告会拦
+  }
+  const c = getCase(it.caseId);
+  if (c && c.status === "intake") c.status = "capture";
+  await saveNow();
+  toast(srcType === "none" ? "已保存（缺来源，报告会被拦）" : "已保存");
+  go("#/zone/" + it.caseId + "/" + it.zoneId);
+}
+
+/* ---------- 照片导入 ---------- */
+$("#fileIn").addEventListener("change", async e => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length || !pendingCapture) return;
+  const { cid, zid, anchor, replace } = pendingCapture;
+  const ctxInfo = { caseId: cid, zoneId: zid };
+  toast("正在处理 " + files.length + " 张…");
+  if (!geo) await getGeo();
+  try {
+    if (anchor) {
+      const pid = await addPhoto(files[0], ctxInfo);
+      const z = getZone(cid, zid);
+      z.anchor = pid; z.ts = Date.now();
+      await saveNow();
+    } else if (replace) {
+      const it = getItem(replace);
+      const pid = await addPhoto(files[0], ctxInfo);
+      if (it.photoId) { await dbDelPh(it.photoId); delete photoCache[it.photoId]; }
+      it.photoId = pid;
+      await saveNow();
+    } else {
+      for (const f of files) {
+        const pid = await addPhoto(f, ctxInfo);
+        const it = newItem(cid, zid, pid);
+        it.operator = S.settings.operator || "";
+      }
+      await saveNow();
+    }
+    toast("完成");
+  } catch (err) {
+    console.error(err); toast("导入失败：" + err.message);
+  }
+  pendingCapture = null;
+  render();
+});
+
+$("#logoIn").addEventListener("change", async e => {
+  const f = (e.target.files || [])[0];
+  if (!f) return;
+  S.settings.firm.logo = await makeThumb(f, 320);
+  await saveNow(); render();
+});
+
+/* ---------- 切分 ---------- */
+async function openSplit(iid) {
+  const it = getItem(iid);
+  if (!it.photoId) return toast("这件没有照片");
+  const p = await getPh(it.photoId);
+  const url = p.url;
+  sheet("从这张图切出多件", `
+    <div class="tiny mut" style="margin-bottom:8px">在图上拖出矩形框，每框对应一件。原图会作为共同证据保留。</div>
+    <div class="cvwrap"><canvas id="cv"></canvas></div>
+    <div class="row between" style="margin-top:10px">
+      <span class="tiny mut" id="cvcount">已框 0 件</span>
+      <button class="btn sm ghost" data-act="cvclear">清空框</button>
+    </div>
+    <button class="btn pri wide" style="margin-top:10px" data-act="cvok" data-iid="${iid}">生成条目</button>
+  `);
+  const cv = $("#cv"), ctx = cv.getContext("2d");
+  const img = await loadImg(url);
+  const maxW = Math.min(680, window.innerWidth - 60);
+  const sc = Math.min(1, maxW / img.width);
+  cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+  const rects = [];
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    ctx.lineWidth = 2; ctx.strokeStyle = "#1f5eff"; ctx.fillStyle = "rgba(31,94,255,.16)";
+    rects.forEach((r, i) => {
+      ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeRect(r.x, r.y, r.w, r.h);
+      ctx.fillStyle = "#1f5eff"; ctx.font = "bold 12px sans-serif";
+      ctx.fillText(String(i + 1), r.x + 4, r.y + 14); ctx.fillStyle = "rgba(31,94,255,.16)";
+    });
+    $("#cvcount").textContent = "已框 " + rects.length + " 件";
+  }
+  draw();
+  let sx = 0, sy = 0, drawing = false, cur = null;
+  const pos = ev => {
+    const r = cv.getBoundingClientRect();
+    const t = ev.touches ? ev.touches[0] : ev;
+    return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+  };
+  const down = ev => { ev.preventDefault(); const p2 = pos(ev); sx = p2.x; sy = p2.y; drawing = true; cur = { x: sx, y: sy, w: 0, h: 0 }; rects.push(cur); };
+  const move = ev => { if (!drawing) return; ev.preventDefault(); const p2 = pos(ev); cur.x = Math.min(sx, p2.x); cur.y = Math.min(sy, p2.y); cur.w = Math.abs(p2.x - sx); cur.h = Math.abs(p2.y - sy); draw(); };
+  const up = () => { if (!drawing) return; drawing = false; if (cur && (cur.w < 12 || cur.h < 12)) { rects.pop(); } draw(); };
+  cv.addEventListener("mousedown", down); cv.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", up);
+  cv.addEventListener("touchstart", down, { passive: false });
+  cv.addEventListener("touchmove", move, { passive: false });
+  cv.addEventListener("touchend", up);
+  cv._rects = rects; cv._img = img; cv._scale = sc;
+  window._split = { rects, img, sc, iid, draw, caseId: it.caseId, zoneId: it.zoneId, photoId: it.photoId };
+}
+
+async function commitSplit() {
+  const sp = window._split;
+  if (!sp) return;
+  if (!sp.rects.length) return toast("先框出至少一件");
+  const c = document.createElement("canvas");
+  let n = 0;
+  for (const r of sp.rects) {
+    const k = 1 / sp.sc;
+    c.width = Math.max(1, Math.round(r.w * k)); c.height = Math.max(1, Math.round(r.h * k));
+    c.getContext("2d").drawImage(sp.img, r.x * k, r.y * k, r.w * k, r.h * k, 0, 0, c.width, c.height);
+    const ni = newItem(sp.caseId, sp.zoneId, sp.photoId);
+    ni.crop = { x: Math.round(r.x * k), y: Math.round(r.y * k), w: c.width, h: c.height };
+    ni.thumb = c.toDataURL("image/jpeg", 0.75);
+    ni.desc = ""; n++;
+  }
+  await saveNow();
+  window._split = null;
+  closeSheet();
+  toast("已生成 " + n + " 件，请逐件填描述");
+  go("#/zone/" + sp.caseId + "/" + sp.zoneId);
+}
+
+/* ---------- 语音 ---------- */
+function startVoice(cid, zid) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast("这台设备不支持网页语音识别，请用键盘输入");
+  const rec = new SR();
+  rec.lang = "zh-CN"; rec.interimResults = false; rec.maxAlternatives = 1;
+  toast("请说：房间 + 物品 + 数量 + 成色");
+  rec.onresult = async ev => {
+    const txt = ev.results[0][0].transcript || "";
+    const room = getZone(cid, zid);
+    const it = newItem(cid, zid);
+    it.desc = txt;
+    const m = txt.match(/(\d+)\s*(个|件|把|张|台|只|套|对)/);
+    if (m) it.qty = Math.max(1, parseInt(m[1], 10));
+    if (/破损|裂|磕/.test(txt)) it.condition = "fair";
+    if (/全新|完好/.test(txt)) it.condition = "mint";
+    it.conf = "D";
+    it.source = { type: "manual", ref: "语音录入，待核价", ts: Date.now(), note: "" };
+    await saveNow(); toast("已记录：" + txt.slice(0, 24));
+    go("#/item/" + it.id);
+  };
+  rec.onerror = () => toast("没听清，再试一次");
+  rec.start();
+}
+
+/* ---------- 行情 ---------- */
+function pct(arr, p) {
+  if (!arr.length) return 0;
+  const i = (arr.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i);
+  return arr[lo] + (arr[hi] - arr[lo]) * (i - lo);
+}
+const DEFAULT_ENDPOINT = "https://estate-comps-proxy.acanxp.workers.dev";
+const endpOf = (cfg) => (((cfg && cfg.endpoint) || "").trim() || DEFAULT_ENDPOINT).replace(/\/+$/, "");
+
+function normalizePrices(j) {
+  let vals = [];
+  if (j && Array.isArray(j.itemSummaries)) {
+    vals = j.itemSummaries.map(x => num(x && x.price && x.price.value)).filter(v => v != null && v > 0);
+  } else if (j && Array.isArray(j.items)) {
+    vals = j.items.map(x => num(typeof x === "object" ? x.price : x)).filter(v => v != null && v > 0);
+  } else if (j && (j.low != null || j.high != null)) {
+    const lo = num(j.low), hi = num(j.high);
+    if (lo == null && hi == null) return { n: 0 };
+    const a = lo == null ? hi : lo, b = hi == null ? lo : hi;
+    const md = num(j.median);
+    return { n: num(j.count) || 1, p25: Math.min(a, b), p75: Math.max(a, b), median: md != null && md > 0 ? md : (a + b) / 2 };
+  }
+  if (vals.length < 2) return { n: vals.length, p25: vals[0] || 0, p75: vals[0] || 0, median: vals[0] || 0 };
+  vals.sort((a, b) => a - b);
+  return { n: vals.length, p25: pct(vals, 0.25), p75: pct(vals, 0.75), median: pct(vals, 0.5) };
+}
+
+async function fetchPrice(iid) {
+  const it = getItem(iid);
+  const cfg = S.settings.price;
+  if (cfg.provider === "none") return toast("未配置数据源。请到设置里接入，或手工填价并注明来源。");
+  const kw = [it.brand, it.model, it.desc].filter(Boolean).join(" ").trim();
+  if (!kw) return toast("先填描述或品牌");
+  const q = encodeURIComponent(kw);
+
+  if (cfg.provider === "ebay" || cfg.provider === "discogs") {
+    const src = cfg.provider === "discogs" ? "discogs" : "ebay";
+    if (src === "discogs" && (cfg.dtoken || "").trim()) {
+      try {
+        const H = { Authorization: "Discogs token=" + cfg.dtoken.trim() };
+        const sr = await fetch("https://api.discogs.com/database/search?type=release&per_page=5&q=" + q, { headers: H });
+        if (!sr.ok) throw new Error("Discogs 搜索 HTTP " + sr.status);
+        const sj = await sr.json();
+        const ids = (sj.results || []).map(x => x.id).filter(Boolean).slice(0, 4);
+        const vals = [], sm = [];
+        let cur = "USD";
+        for (const id of ids) {
+          let got = null;
+          const pr = await fetch("https://api.discogs.com/marketplace/price_suggestions/" + id, { headers: H });
+          if (pr.ok) {
+            const pj = await pr.json();
+            const vg = pj["Very Good Plus (VG+)"] || pj["Very Good (VG)"];
+            if (vg && vg.value) { got = Number(vg.value); cur = vg.currency || cur; }
+          }
+          if (got == null) {
+            const st = await fetch("https://api.discogs.com/marketplace/stats/" + id, { headers: H });
+            if (st.ok) {
+              const sj2 = await st.json();
+              const lp = sj2 && sj2.lowest_price;
+              if (lp && lp.value) { got = Number(lp.value); cur = lp.currency || cur; }
+            }
+          }
+          if (got != null) { vals.push(got); sm.push({ id, v: got }); }
+        }
+        if (!vals.length) { toast("Discogs 没查到该条目的估价，保持为空"); return; }
+        vals.sort((a, b) => a - b);
+        const md = vals.length % 2 ? vals[(vals.length - 1) / 2] : (vals[vals.length / 2 - 1] + vals[vals.length / 2]) / 2;
+        $("#f_fmv").value = Math.round(md);
+        if (!$("#f_rcv").value) $("#f_rcv").value = Math.round(pct(vals, 0.75) * 1.6);
+        $("#f_srctype").value = "quote";
+        $("#f_srcref").value = "Discogs 成交估价 · " + vals.length + " 条 · 中位 " + Math.round(md) + " · 四分位 " + Math.round(pct(vals, 0.25)) + "–" + Math.round(pct(vals, 0.75)) + "（浏览器直连；优先品相估价，无卖家设置时取市场最低挂售价，均非逐笔成交）";
+        $$("#seg_conf button").forEach(b => b.classList.toggle("on", b.dataset.v === "C"));
+        toast("Discogs " + vals.length + " 条，已填中位价（C 级，需人工核）");
+      } catch (e) {
+        toast("Discogs 直连失败：" + e.message + "。不会填入猜测值。");
+      }
+      return;
+    }
+    const ep = endpOf(cfg);
+    const url = ep + (ep.indexOf("?") >= 0 ? "&" : "?") + "src=" + src + "&q=" + q;
+    try {
+      const r = await fetch(url, { headers: cfg.key ? { "x-api-key": cfg.key } : {} });
+      if (!r.ok) {
+        let msg = "HTTP " + r.status;
+        try { const ej = await r.json(); if (ej && ej.error) msg += " · " + ej.error; } catch (e2) { }
+        if (/keys? missing|token missing/.test(msg)) msg += "（Worker 在线，但 Agent 还没把密钥写进去，等 eBay 审核）";
+        if (src === "discogs" && r.status === 429) msg = "Discogs 拒绝代理出口（429 IP 限流）。去设置里填 Discogs Token，改走浏览器直连即可。";
+        throw new Error(msg);
+      }
+      const raw = await r.json();
+      const p = normalizePrices(raw);
+      if (!p.n) return toast("没查到行情，保持为空");
+      const isD = src === "discogs";
+      const nm = (raw && raw.source) || (isD ? "Discogs 成交估价" : "eBay 在售价");
+      $("#f_fmv").value = Math.round(p.median);
+      if (!$("#f_rcv").value && p.p75) $("#f_rcv").value = Math.round(p.p75 * 1.6);
+      $("#f_srctype").value = "quote";
+      $("#f_srcref").value = nm + " · " + p.n + " 条 · 中位 " + Math.round(p.median) + " · 四分位 " + Math.round(p.p25) + "–" + Math.round(p.p75) + (isD ? "（挂售价分档估价）" : "（在售价，非成交价）");
+      $$("#seg_conf button").forEach(b => b.classList.toggle("on", b.dataset.v === "C"));
+      toast(nm + " " + p.n + " 条，已填中位价（C 级，需人工核）");
+    } catch (e) {
+      toast(e instanceof TypeError ? "发不出去（多半跨域），到设置里点「测试连接」看详情" : "查询失败：" + e.message + "。不会填入猜测值。");
+    }
+    return;
+  }
+
+  let url = "";
+  if (cfg.provider === "custom") {
+    if (!cfg.endpoint) return toast("没填自定义接口地址");
+    url = cfg.endpoint + q;
+  } else if (cfg.provider === "pricecharting") {
+    if (!cfg.key) return toast("没填 PriceCharting Token");
+    url = "https://www.pricecharting.com/api/products?t=" + encodeURIComponent(cfg.key) + "&q=" + q;
+  }
+  try {
+    const r = await fetch(url, { headers: cfg.key && cfg.provider === "custom" ? { "Authorization": "Bearer " + cfg.key } : {} });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    let low = null, high = null, srcName = "";
+    if (cfg.provider === "custom") {
+      low = j.low != null ? num(j.low) : null;
+      high = j.high != null ? num(j.high) : null;
+      srcName = j.source || "custom";
+    } else {
+      const p = j.products && j.products[0];
+      if (p) {
+        const cand = [p["used-price"], p["cib-price"], p["new-price"], p["loose-price"]].map(num).filter(v => v != null && v > 0);
+        if (cand.length) { low = Math.min.apply(null, cand); high = Math.max.apply(null, cand); srcName = "PriceCharting"; }
+      }
+    }
+    if (low == null && high == null) { toast("没查到行情，保持为空"); return; }
+    if (low != null) $("#f_fmv").value = Math.round(low);
+    $("#f_srcref").value = srcName + (high != null ? " · 区间 " + Math.round(low) + "–" + Math.round(high) : "");
+    $("#f_srctype").value = "sale";
+    toast("已填入成交区间下限，可手改");
+  } catch (e) {
+    toast("查询失败：" + e.message + "。不会填入猜测值。");
+  }
+}
+
+const PRE = "font-size:10.5px;line-height:1.45;white-space:pre-wrap;word-break:break-all;background:#f3f5f8;border:1px solid #e3e6ea;border-radius:10px;padding:10px;max-height:240px;overflow:auto;margin:8px 0";
+
+function openWizard() {
+  const code = ($("#workerSrc").textContent || "").trim();
+  sheet("接入真实行情（约 8 分钟）", `
+    <div class="alert ok tiny">默认代理已部署好（<b>acanxp.workers.dev</b>），设置里地址留空就直连，不用做下面任何一步。只有你想换成自己的账号部署时，才照下面做一遍。</div>
+    <div class="alert warn tiny">密钥属于你的账号，不能放进网页，所以必须有一个中转。</div>
+    <ol style="padding-left:18px;margin:0 0 12px;font-size:13px;line-height:1.9">
+      <li><b>eBay 侧</b>：developer.ebay.com 注册开发者 → 邮箱验证 → <b>人工审核约 1 个工作日</b> → 通过后进 /my/keys 建 Keyset，抄下 Client ID / Client Secret。</li>
+      <li><b>Cloudflare 侧</b>：dash.cloudflare.com 免费注册 → Workers &amp; Pages → Create → Worker → 把下面代码整段粘进去 → Deploy。</li>
+      <li><b>配变量</b>：Worker → Settings → Variables and Secrets，两个都选 Secret：<b>EBAY_CLIENT_ID</b>、<b>EBAY_SECRET</b>；想先跑通不加真密钥，再加 <b>EBAY_ENV</b>=<b>sandbox</b>（沙箱数据是假的，仅验链路）。</li>
+      <li><b>黑胶/唱片</b>另加 <b>DISCOGS_TOKEN</b>（discogs.com → Settings → Developers → Generate token）；想防别人白用，再加 <b>PROXY_KEY</b>，APP 里填同一个值。</li>
+      <li><b>自检</b>：浏览器打开 <b>你的地址/health</b>，应返回 <code>{"ok":true,...}</code> 并显示哪些变量已配。回 APP 粘地址 → 保存数据源 → 测试连接。</li>
+    </ol>
+    <div class="row between" style="margin-bottom:6px">
+      <span class="b small">Worker 代码</span>
+      <button class="btn sm" data-act="copyworker">复制</button>
+    </div>
+    <pre id="wcode" style="${PRE}">${esc(code)}</pre>
+    <div class="tiny mut">额度：eBay Browse 5,000 次/天（<b>只有在售价，没有成交价</b>），Cloudflare 免费 10 万次/天；Worker 自带 6 小时缓存，同一关键词不重复烧额度。返回里 <code>note</code> 字段会写明这是哪种价，报告里也照抄，不美化。</div>
+    `);
+}
+
+async function testConn() {
+  const ep = ((($("#s_pendpoint") ? $("#s_pendpoint").value : S.settings.price.endpoint) || "").trim() || DEFAULT_ENDPOINT).replace(/\/+$/, "");
+  if (!ep) return toast("先填接口地址，点「接入向导」看怎么拿");
+  const key = $("#s_pkey") ? $("#s_pkey").value.trim() : (S.settings.price.key || "");
+  const tcSrc = (S.settings.price.provider === "discogs") ? "discogs" : "ebay";
+  const url = ep + (ep.indexOf("?") >= 0 ? "&" : "?") + "src=" + tcSrc + "&q=" + encodeURIComponent("walnut dresser");
+  const t0 = Date.now();
+  try {
+    const r = await fetch(url, { headers: key ? { "x-api-key": key } : {} });
+    const txt = await r.text();
+    const ms = Date.now() - t0;
+    let j = null; try { j = JSON.parse(txt); } catch (e) { }
+    if (!r.ok) {
+      sheet("连接失败", `<div class="alert bad">HTTP ${r.status} · ${ms}ms</div>
+        <pre style="${PRE}">${esc(txt.slice(0, 500))}</pre>
+        <div class="tiny mut">401/403：密钥或 Buy API 权限；404：地址写错；429：额度用完；502：Worker 内部报错，看 detail 字段。</div>`);
+      return;
+    }
+    if (!j) {
+      sheet("返回的不是 JSON", `<div class="alert bad">拿到的是网页或纯文本，通常说明 Worker 没部署成功，或地址指到了错误页。</div>
+        <pre style="${PRE}">${esc(txt.slice(0, 500))}</pre>`);
+      return;
+    }
+    const p = normalizePrices(j);
+    if (!p.n) {
+      sheet("通了，但没价格", `<div class="alert warn">接口返回 200，但解析不到有效价格。可能是关键词太偏，或返回结构不在我认的两种里。</div>
+        <pre style="${PRE}">${esc(txt.slice(0, 600))}</pre>`);
+      return;
+    }
+    sheet("连接通过", `<div class="alert ok">HTTP ${r.status} · ${ms}ms · 解析到 ${p.n} 条价格</div>
+      <div class="kv"><span class="k">四分位区间</span><span class="v">${Math.round(p.p25)} – ${Math.round(p.p75)}</span></div>
+      <div class="kv"><span class="k">中位</span><span class="v">${Math.round(p.median)}</span></div>
+      <pre style="${PRE}">${esc(txt.slice(0, 400))}</pre>
+      <div class="tiny mut">这是「在售价」。要成交价，仍得用 eBay 后台的 Product Research 人工核。</div>`);
+  } catch (e) {
+    sheet("请求发不出去", `<div class="alert bad">${esc(e.message)}</div>
+      <div class="small">浏览器根本没拿到响应，最常见是跨域被拦：Worker 必须返回 <b>Access-Control-Allow-Origin</b>，地址要写完整的 https。</div>`);
+  }
+}
+
+/* ---------- 导出 ---------- */
+function download(name, text, type) {
+  const b = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function exportCSV(cid) {
+  const c = getCase(cid);
+  const head = ["case_no", "item_no", "room", "description", "brand", "model", "material", "era", "qty", "condition", "fmv", "rcv", "acv", "confidence", "source_type", "source_ref", "operator", "reviewed_by", "photo_id", "photo_hash", "gps"];
+  const rows = [head.join(",")];
+  itemsOf(cid).forEach(i => {
+    const z = getZone(cid, i.zoneId);
+    const p = photoCache[i.photoId] ? photoCache[i.photoId].rec : null;
+    const vals = [c.no, i.code, z ? z.name : "", i.desc, i.brand, i.model, i.material, i.era, i.qty,
+      condOf(i.condition).en, i.fmv, i.rcv, i.acv, i.conf, srcOf(i.source ? i.source.type : "none").en,
+      (i.source && i.source.ref) || "", i.operator, i.reviewedBy || "", i.photoId || "",
+      p ? p.hash : "", p && p.lat ? p.lat + " " + p.lng : ""];
+    rows.push(vals.map(v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(","));
+  });
+  download((c.no || "case") + "-contents.csv", rows.join("\n"), "text/csv;charset=utf-8");
+  toast("CSV 已导出");
+}
+
+function parseCSV(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch;
+    } else {
+      if (ch === '"') q = true;
+      else if (ch === ",") { row.push(cur); cur = ""; }
+      else if (ch === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+      else if (ch === "\r") { }
+      else cur += ch;
+    }
+  }
+  if (cur.length || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ""));
+}
+
+function importCSV() {
+  const c = S.cases.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
+  if (!c) return toast("先建一个案卷再导入");
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = ".csv,text/csv";
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    try {
+      const rows = parseCSV(await f.text());
+      if (rows.length < 2) throw new Error("没有数据行");
+      const head = rows[0].map(h => h.trim().toLowerCase());
+      const gi = n => head.indexOf(n);
+      const iDesc = gi("description"), iRoom = gi("room"), iQty = gi("qty"),
+        iCond = gi("condition"), iFmv = gi("fmv"), iRcv = gi("rcv"), iAcv = gi("acv"),
+        iSrc = gi("source_ref"), iBrand = gi("brand"), iNo = gi("item_no");
+      if (iDesc < 0) throw new Error("缺少 description 列");
+      let n = 0;
+      for (let r = 1; r < rows.length; r++) {
+        const row = rows[r];
+        const roomName = (String(row[iRoom] || "未分区")).trim() || "未分区";
+        let z = (c.zones || []).find(x => x.name === roomName || x.code === roomName.toUpperCase());
+        if (!z) {
+          z = { id: uid("zn"), name: roomName, code: (roomName.slice(0, 2) || "Z").toUpperCase(), anchor: null, ts: null };
+          c.zones.push(z);
+        }
+        const it = newItem(c.id, z.id);
+        if (iNo >= 0 && row[iNo]) it.code = String(row[iNo]).trim();
+        it.desc = String(row[iDesc] || "").trim();
+        if (iBrand >= 0) it.brand = String(row[iBrand] || "").trim();
+        it.qty = iQty >= 0 ? Math.max(1, parseInt(row[iQty] || "1", 10) || 1) : 1;
+        it.fmv = iFmv >= 0 ? num(row[iFmv]) : null;
+        it.rcv = iRcv >= 0 ? num(row[iRcv]) : null;
+        it.acv = iAcv >= 0 ? num(row[iAcv]) : null;
+        it.conf = "C";
+        it.source = { type: "declared", ref: (iSrc >= 0 && row[iSrc]) ? String(row[iSrc]).trim() : "CSV 导入", ts: Date.now(), note: "" };
+        it.operator = S.settings.operator || "";
+        n++;
+      }
+      await saveNow();
+      toast("已导入 " + n + " 条到 " + (c.no || "最近案卷"));
+      go("#/case/" + c.id); render();
+    } catch (e) { toast("导入失败：" + e.message); }
+  };
+  inp.click();
+}
+function backupJSON() {
+  const data = { exportedAt: Date.now(), state: S };
+  download("estate-inventory-backup.json", JSON.stringify(data), "application/json");
+  toast("备份已导出（不含照片原图）");
+}
+function restoreJSON() {  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = ".json,application/json";
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (!j.state || !j.state.cases) throw new Error("格式不对");
+      S = j.state; await saveNow(); toast("已恢复"); location.hash = "#/cases"; render();
+    } catch (e) { toast("恢复失败：" + e.message); }
+  };
+  inp.click();
+}
+
+/* ---------- 演示数据 ---------- */
+async function seedDemo() {
+  if (S.settings.seeded) { toast("已载入过演示案卷"); }
+  const cid = uid("cs");
+  const c = {
+    id: cid, type: "probate", no: "DEMO-2026-001", client: "演示数据 · 请勿作为真实报告",
+    address: "示例地址 123 Sample St", baseDate: todayStr(), operator: S.settings.operator || "演示作业人",
+    reviewer: S.settings.reviewer || "演示复核人", status: "capture", createdAt: Date.now(), zones: [], notes: ""
+  };
+  const z1 = { id: uid("zn"), name: "主卧 Master", code: "MB", anchor: null, ts: Date.now() };
+  const z2 = { id: uid("zn"), name: "书房 Study", code: "ST", anchor: null, ts: Date.now() };
+  c.zones = [z1, z2];
+  S.cases.push(c);
+  S.settings.seeded = true;
+  const demo = [
+    { z: z1, desc: "胡桃木五斗柜（演示）", brand: "", material: "胡桃木", era: "1960s", qty: 1, fmv: 380, rcv: 900, conf: "C" },
+    { z: z1, desc: "铜制台灯，一对（演示）", material: "黄铜", era: "1970s", qty: 2, fmv: 120, rcv: 260, conf: "C" },
+    { z: z2, desc: "精装书一组（演示）", material: "纸", qty: 24, fmv: 90, rcv: 240, conf: "C" },
+    { z: z2, desc: "机械打字机（演示）", brand: "Smith-Corona", material: "金属", era: "1950s", qty: 1, fmv: 150, rcv: 320, conf: "C" }
+  ];
+  demo.forEach(d => {
+    const it = newItem(cid, d.z.id);
+    it.desc = d.desc; it.brand = d.brand || ""; it.material = d.material || ""; it.era = d.era || "";
+    it.qty = d.qty; it.fmv = d.fmv; it.rcv = d.rcv; it.acv = Math.round(d.fmv * 0.6);
+    it.conf = d.conf; it.operator = c.operator;
+    it.source = { type: "manual", ref: "演示数据，来源为评估人判断", ts: Date.now(), note: "" };
+  });
+  await saveNow();
+  toast("演示案卷已建立，价格均为演示值");
+  go("#/case/" + cid);
+}
+
+/* ---------- 启动 ---------- */
+(async function boot() {
+  try {
+    DB = await openDB();
+    const saved = await dbGetKV("state");
+    S = saved && saved.cases ? saved : blankState();
+    if (!S.settings) S.settings = blankState().settings;
+    if (!S.settings.firm) S.settings.firm = blankState().settings.firm;
+    if (!S.settings.price) S.settings.price = blankState().settings.price;
+    if (!S.settings.price.dtoken) {
+      S.settings.price.dtoken = "XwlbwWhkowaikMXGoNwjXvRvGorEXKUbqRfaIVPZ";
+      if (S.settings.price.provider === "none") S.settings.price.provider = "discogs";
+      await dbSetKV("state", S);
+    }
+    getGeo();
+    render();
+  } catch (e) {
+    console.error(e);
+    $("#app").innerHTML = `<div class="alert bad">本机存储不可用（可能是隐私模式）。请用普通浏览模式打开。<br><span class="tiny">${esc(e.message)}</span></div>`;
+  }
+})();
+</script>
+</body>
+</html>
+<iframe id="miaoda-html-comment" src="https://comment.doubao.link/iframe" title="评论" allow="clipboard-write; clipboard-read" referrerpolicy="no-referrer" style="position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:2147482000;clip-path:inset(100%);color-scheme:light"></iframe>

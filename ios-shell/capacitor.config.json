@@ -1,0 +1,15 @@
+{
+  "appId": "com.acanxp.estateinv",
+  "appName": "Estate Inventory",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#ffffff",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "scrollEnabled": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

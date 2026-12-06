@@ -1,0 +1,284 @@
+name: iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "AppIcon-1024.png"
+      - "ios-shell/**"
+      - ".github/workflows/ios.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build EstateInventory for iOS
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    env:
+      APPLE_KEY_PEM_B64: ${{ secrets.APPLE_KEY_PEM_B64 }}
+      APPLE_CERT_DER_B64: ${{ secrets.APPLE_CERT_DER_B64 }}
+      APPLE_WWDR_DER_B64: ${{ secrets.APPLE_WWDR_DER_B64 }}
+      APPLE_PROVISION_BASE64: ${{ secrets.APPLE_PROVISION_BASE64 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+      APPLE_API_KEY_P8_B64: ${{ secrets.APPLE_API_KEY_P8_B64 }}
+      P12_PASS: estateinv
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Prepare web assets
+        run: |
+          mkdir -p ios-shell/www
+          cp index.html ios-shell/www/index.html
+          ls -la ios-shell/www
+
+      - name: Install Capacitor
+        working-directory: ios-shell
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --save @capacitor/camera@^7 @capacitor/share@^7 @capacitor/keyboard@^7
+          node -e "const p=require('./package.json');console.log('plugins:',Object.keys(p.dependencies).join(', '))"
+
+      - name: Add iOS platform and sync
+        working-directory: ios-shell
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Raise deployment target to iOS 15
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          sed -i '' "s/platform :ios, '14.0'/platform :ios, '15.0'/" Podfile
+          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 14.0;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' App.xcodeproj/project.pbxproj
+          sed -i '' 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/g' App.xcodeproj/project.pbxproj
+          grep -n "platform :ios" Podfile
+          echo "targets set to 15.0: $(grep -c 'IPHONEOS_DEPLOYMENT_TARGET = 15.0' App.xcodeproj/project.pbxproj)"
+          echo "device family iphone-only: $(grep -c 'TARGETED_DEVICE_FAMILY = 1;' App.xcodeproj/project.pbxproj)"
+          pod install
+
+      - name: Install app icon (single 1024 size)
+        run: |
+          set -e
+          D="ios-shell/ios/App/App/Assets.xcassets/AppIcon.appiconset"
+          cp AppIcon-1024.png "$D/AppIcon-1024.png"
+          cat > "$D/Contents.json" <<'JSON'
+          {
+            "images": [
+              {
+                "filename": "AppIcon-1024.png",
+                "idiom": "universal",
+                "platform": "ios",
+                "size": "1024x1024"
+              }
+            ],
+            "info": { "author": "xcode", "version": 1 }
+          }
+          JSON
+          ls -la "$D"
+
+      - name: Add usage descriptions
+        run: |
+          P="ios-shell/ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'EstateInventory uses the camera to photograph each inventoried item at the estate.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'EstateInventory attaches photos you pick from your library to the inventory entry you are editing.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryAddUsageDescription string 'EstateInventory saves the photos you take into the local inventory database.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string 'EstateInventory records the estate address so the report shows where the items were inventoried.'" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$P" || true
+          /usr/libexec/PlistBuddy -c "Print" "$P"
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+
+      # ---------------- 无证书：只验证能编过 ----------------
+      - name: Archive (unsigned, no certs)
+        if: env.APPLE_KEY_PEM_B64 == ''
+        working-directory: ios-shell/ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/EstateInventory-unsigned.xcarchive" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            archive
+
+      - name: Zip unsigned archive
+        if: env.APPLE_KEY_PEM_B64 == ''
+        run: |
+          cd "$RUNNER_TEMP"
+          zip -q -r EstateInventory-xcarchive.zip EstateInventory-unsigned.xcarchive
+          du -h EstateInventory-xcarchive.zip
+
+      - name: Upload unsigned archive
+        if: env.APPLE_KEY_PEM_B64 == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: EstateInventory-xcarchive-unsigned
+          path: ${{ runner.temp }}/EstateInventory-xcarchive.zip
+          retention-days: 14
+
+      # ---------------- 有证书：签名并出 ipa ----------------
+      # 需要的 Secrets：
+      #   APPLE_KEY_PEM_B64      发布证书私钥（PEM）的 base64
+      #   APPLE_CERT_DER_B64     发布证书（.cer，DER）的 base64
+      #   APPLE_WWDR_DER_B64     Apple WWDR G3 中间证书的 base64
+      #   APPLE_PROVISION_BASE64 App Store 描述文件（.mobileprovision）的 base64
+      #   APPLE_TEAM_ID          10 位 Team ID
+      #   APPLE_ID               上传用 Apple ID（可选）
+      #   APPLE_APP_PASSWORD     App 专用密码（可选，没有就只出 ipa 不上传）
+      - name: Build p12 and import into keychain
+        if: env.APPLE_KEY_PEM_B64 != ''
+        run: |
+          set -e
+          cd "$RUNNER_TEMP"
+          echo "$APPLE_KEY_PEM_B64" | base64 --decode > key.pem
+          echo "$APPLE_CERT_DER_B64" | base64 --decode > cert.der
+          echo "$APPLE_WWDR_DER_B64" | base64 --decode > wwdr.der
+          openssl x509 -inform DER -in cert.der -out cert.pem
+          openssl x509 -inform DER -in wwdr.der -out wwdr.pem
+          openssl pkcs12 -export \
+            -inkey key.pem -in cert.pem -certfile wwdr.pem \
+            -name "EstateInventory Distribution" \
+            -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \
+            -passout "pass:$P12_PASS" \
+            -out cert.p12 2>&1 | tail -3 || true
+          ls -l cert.p12
+          security create-keychain -p actions build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p actions build.keychain
+          security import cert.p12 -k build.keychain -P "$P12_PASS" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k actions build.keychain
+          security find-identity -v -p codesigning build.keychain
+          PP_DIR="$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$PP_DIR"
+          echo "$APPLE_PROVISION_BASE64" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$PP_DIR/profile.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          /usr/libexec/PlistBuddy -c "Print :Name" "$RUNNER_TEMP/profile.plist" > "$RUNNER_TEMP/profile_name.txt"
+          echo "profile name: $(cat "$RUNNER_TEMP/profile_name.txt")"
+
+      - name: Write signing settings into App target only
+        if: env.APPLE_KEY_PEM_B64 != ''
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, os
+          p = "App.xcodeproj/project.pbxproj"
+          s = open(p, encoding="utf-8").read()
+          team = os.environ["APPLE_TEAM_ID"]
+          name = open(os.path.join(os.environ["RUNNER_TEMP"], "profile_name.txt")).read().strip()
+          keys = {
+              "CODE_SIGN_IDENTITY": '"iPhone Distribution"',
+              "DEVELOPMENT_TEAM": team,
+              "PROVISIONING_PROFILE_SPECIFIER": '"%s"' % name,
+          }
+          inject = "".join("\t\t\t\t%s = %s;\n" % (k, v) for k, v in keys.items())
+          out, n, pos = [], 0, 0
+          for m in re.finditer(r"PRODUCT_BUNDLE_IDENTIFIER = com\.acanxp\.estateinv;", s):
+              start = s.rfind("buildSettings = {", pos, m.start())
+              if start < 0:
+                  continue
+              line_end = s.index("\n", start) + 1
+              out.append(s[pos:line_end]); out.append(inject)
+              pos = line_end; n += 1
+          out.append(s[pos:])
+          s2 = "".join(out)
+          s2, cnt = re.subn(r"ProvisioningStyle = Automatic;", "ProvisioningStyle = Manual;", s2)
+          s2, cnt2 = re.subn(r"CODE_SIGN_STYLE = Automatic;", "CODE_SIGN_STYLE = Manual;", s2)
+          open(p, "w", encoding="utf-8").write(s2)
+          print("patched %d build configurations, %d provisioning styles, %d sign styles" % (n, cnt, cnt2))
+          assert n >= 2, "App build configurations not found"
+          PY
+          grep -n -A4 "PROVISIONING_PROFILE_SPECIFIER" App.xcodeproj/project.pbxproj | head -12
+          grep -n "ProvisioningStyle" App.xcodeproj/project.pbxproj
+
+      - name: Archive (signed)
+        if: env.APPLE_KEY_PEM_B64 != ''
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          echo "=== signing diagnostics ==="
+          grep -n "CODE_SIGN_STYLE\|ProvisioningStyle\|PROVISIONING_PROFILE_SPECIFIER\|DEVELOPMENT_TEAM" App.xcodeproj/project.pbxproj || true
+          echo "=== end diagnostics ==="
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/EstateInventory.xcarchive" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            OTHER_CODE_SIGN_FLAGS="--keychain build.keychain" \
+            archive
+
+      - name: Export signed ipa
+        if: env.APPLE_KEY_PEM_B64 != ''
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          PNAME=$(cat "$RUNNER_TEMP/profile_name.txt")
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>uploadSymbols</key><true/>
+            <key>stripSwiftSymbols</key><true/>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.acanxp.estateinv</key><string>${PNAME}</string>
+            </dict>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/EstateInventory.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+          ls -la "$RUNNER_TEMP/export"
+
+      - name: Upload signed ipa as artifact
+        if: env.APPLE_KEY_PEM_B64 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: EstateInventory-ipa
+          path: ${{ runner.temp }}/export/*.ipa
+          retention-days: 14
+
+      - name: Upload to App Store Connect
+        if: env.APPLE_API_KEY_ID != ''
+        run: |
+          set -e
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          echo "$APPLE_API_KEY_P8_B64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_${APPLE_API_KEY_ID}.p8"
+          chmod 600 "$HOME/.appstoreconnect/private_keys/AuthKey_${APPLE_API_KEY_ID}.p8"
+          IPA=$(find "$RUNNER_TEMP/export" -name "*.ipa" | head -1)
+          echo "uploading $IPA"
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$APPLE_API_KEY_ID" \
+            --apiIssuer "$APPLE_API_ISSUER" \
+            --verbose
