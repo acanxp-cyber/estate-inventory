@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "index.html"
+      - "www/**"
       - "AppIcon-1024.png"
       - "ios-shell/**"
       - ".github/workflows/ios.yml"
@@ -42,7 +42,7 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p ios-shell/www
-          cp index.html ios-shell/www/index.html
+          cp www/index.html ios-shell/www/index.html
           ls -la ios-shell/www
 
       - name: Install Capacitor
