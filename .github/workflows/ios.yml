@@ -58,6 +58,16 @@ jobs:
           npx cap add ios
           npx cap sync ios
 
+      - name: Bump marketing version to 1.1
+        working-directory: ios-shell/ios/App
+        run: |
+          set -e
+          sed -i '' 's/MARKETING_VERSION = [0-9.]*;/MARKETING_VERSION = 1.1;/g' App.xcodeproj/project.pbxproj || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.1" App/Info.plist 2>/dev/null || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string 1.1" App/Info.plist
+          echo "marketing version 1.1 count: $(grep -c 'MARKETING_VERSION = 1.1' App.xcodeproj/project.pbxproj)"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" App/Info.plist
+
       - name: Add local StoreKit 2 plugin
         run: |
           set -e
