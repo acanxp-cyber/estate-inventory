@@ -23,7 +23,10 @@ a{color:var(--accent);text-decoration:none}
 button{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:30;background:rgba(245,246,248,.92);
   backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
-  padding:10px 14px calc(10px);display:flex;align-items:center;gap:10px;min-height:52px}
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;
+  min-height:calc(52px + env(safe-area-inset-top))}
+/* 刘海/灵动岛安全区兜底：不支持 env() 的老浏览器也至少留 22px */
+@supports not (padding-top: env(safe-area-inset-top)) { .top{padding-top:22px} }
 .top .tt{font-size:16px;font-weight:650;letter-spacing:.2px;flex:1;min-width:0;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top .sub{display:block;font-size:11px;color:var(--mut);font-weight:400;margin-top:1px}
@@ -94,13 +97,14 @@ textarea{min-height:64px;resize:vertical}
 .sheetwrap{position:fixed;inset:0;z-index:60;display:none}
 .sheetwrap.on{display:block}
 .sheetwrap .bd{position:absolute;inset:0;background:rgba(17,20,24,.38)}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(92vh - env(safe-area-inset-top));overflow:auto;
   background:var(--bg);border-radius:18px 18px 0 0;padding:8px 14px calc(18px + env(safe-area-inset-bottom));
   animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
 .sheet .grab{width:38px;height:4px;border-radius:9px;background:#d5d9df;margin:6px auto 12px}
 .sheet h3{margin:0 0 12px;font-size:16px}
 .hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.sheet .hd{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0 10px;margin:-6px 0 8px}
 .hd h3{margin:0}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
   background:#111418;color:#fff;padding:9px 16px;border-radius:11px;font-size:13px;z-index:90;
@@ -428,11 +432,13 @@ const SRC_TYPES = [
   { id: "quote", zh: "商家报价", en: "Dealer ask" },
   { id: "none", zh: "无来源", en: "No source" }
 ];
+/* 免费版：1 个案卷、累计 50 件条目；专业版：$4.99 一次买断，均不限 */
+const PRO_PRODUCT = "com.acanxp.estateinv.pro";
+const FREE_CASES = 1;
+const FREE_ITEMS = 50;
 const PLANS = {
-  percase: { zh: "按件计费", en: "Per case", limit: 9999, price: "$49 / 案" },
-  solo: { zh: "Solo", en: "Solo", limit: 5, price: "$199 / 月 · 5 案" },
-  firm: { zh: "Firm", en: "Firm", limit: 20, price: "$599 / 月 · 20 案" },
-  white: { zh: "白标", en: "White label", limit: 999, price: "$999 / 月 · 无限" }
+  free: { zh: "免费版", en: "Free", limit: FREE_CASES, itemLimit: FREE_ITEMS, price: "免费" },
+  pro: { zh: "专业版（买断）", en: "Pro (one-time)", limit: 9999, itemLimit: 9999, price: "$4.99 买断" }
 };
 const ROOMS = ["客厅 Living", "餐厅 Dining", "厨房 Kitchen", "主卧 Master", "次卧 Bedroom", "书房 Study", "车库 Garage", "储物间 Storage", "阁楼 Attic", "地下室 Basement"];
 
@@ -449,7 +455,8 @@ function blankState() {
     settings: {
       lang: "zh", operator: "", reviewer: "",
       firm: { name: "", license: "", address: "", logo: "" },
-      plan: "firm",
+      plan: "free",
+      plus: { unlocked: false, ts: null },
       price: { provider: "discogs", key: "", endpoint: "", dtoken: "XwlbwWhkowaikMXGoNwjXvRvGorEXKUbqRfaIVPZ", note: "" },
       reportLang: "zh",
       seeded: false
@@ -493,6 +500,75 @@ function saveSoon() {
   saveTimer = setTimeout(() => { dbPutKV("state", S).catch(() => { }); }, 350);
 }
 function saveNow() { return dbPutKV("state", S); }
+
+/* ---------- 买断 / StoreKit ---------- */
+const Store = { available: false, price: "$4.99", productId: PRO_PRODUCT };
+function storePlugin() {
+  try {
+    const c = window.Capacitor;
+    if (!c) return null;
+    if (c.isNativePlatform && !c.isNativePlatform()) return null;
+    if (c.Plugins && c.Plugins.Store) return c.Plugins.Store;
+    if (typeof c.registerPlugin === "function") return c.registerPlugin("Store");
+  } catch (e) { }
+  return null;
+}
+function isPro() {
+  const s = S && S.settings;
+  return !!(s && ((s.plus && s.plus.unlocked) || s.plan === "pro"));
+}
+async function setPro(on) {
+  S.settings.plus = { unlocked: !!on, ts: Date.now() };
+  S.settings.plan = on ? "pro" : "free";
+  await saveNow();
+}
+async function storeInit() {
+  const p = storePlugin();
+  Store.available = !!p;
+  if (!p) return;
+  try {
+    const pr = await p.getProduct();
+    if (pr && pr.available && pr.price) Store.price = pr.price;
+  } catch (e) { console.warn("store product", e); }
+  try {
+    const e = await p.entitlement();
+    if (e && e.active) await setPro(true);
+    else if (e && e.active === false && S.settings.plus && S.settings.plus.unlocked) await setPro(false);
+  } catch (e) { console.warn("store entitlement", e); }
+}
+async function buyPro() {
+  const p = storePlugin();
+  if (!p) return toast("购买只在 App Store 安装版里可用");
+  try {
+    const r = await p.purchase();
+    if (r && r.active) { await setPro(true); closeSheet(); render(); toast("已解锁专业版，案卷与条目都不再限制"); return; }
+    if (r && r.error === "cancelled") return toast("已取消购买");
+    if (r && r.error === "pending") return toast("支付待处理，完成后会自动解锁");
+    toast("购买未完成");
+  } catch (e) { toast("购买失败：" + (e.message || e)); }
+}
+async function restorePro() {
+  const p = storePlugin();
+  if (!p) return toast("恢复购买只在 App Store 安装版里可用");
+  try {
+    const r = await p.restore();
+    if (r && r.active) { await setPro(true); closeSheet(); render(); toast("已恢复专业版"); }
+    else toast("这个 Apple ID 没有可恢复的购买记录");
+  } catch (e) { toast("恢复失败：" + (e.message || e)); }
+}
+function openPaywall(reason) {
+  const why = reason === "items"
+    ? `免费版最多 ${FREE_ITEMS} 件条目，已经到上限。`
+    : `免费版只能建 ${FREE_CASES} 个案卷。`;
+  sheet("升级到专业版", `
+    <div class="alert info tiny">${why}专业版一次买断，案卷与条目都不再限制，包含 1.x 全部更新。</div>
+    <div class="kv"><span class="k">价格</span><span class="v">${esc(Store.price)} · 一次买断</span></div>
+    <button class="btn pri wide" style="margin-top:12px" data-act="buypro">${esc(Store.price)} 买断专业版</button>
+    <button class="btn wide" data-act="restore">恢复购买</button>
+    <button class="btn ghost wide" data-act="closesheet">以后再说</button>
+    <div class="tiny mut" style="margin-top:10px">已购用户换设备时用「恢复购买」找回同一 Apple ID 的解锁状态。</div>
+  `);
+}
 
 /* ---------- 哈希 ---------- */
 async function hashBuf(buf) {
@@ -649,13 +725,13 @@ async function render() {
 async function viewCases() {
   topBar("遗产实物清点", "Estate Contents Inventory");
   tabs("cases");
-  const plan = PLANS[S.settings.plan] || PLANS.firm;
+  const plan = PLANS[isPro() ? "pro" : "free"] || PLANS.free;
   const used = S.cases.length;
-  const over = used >= plan.limit;
+  const over = !isPro() && used >= FREE_CASES;
   let html = "";
   html += `<div class="alert info">
-    <b>当前方案：${plan.zh}</b> · ${plan.price}<br>
-    <span class="tiny">已用 ${used} / ${plan.limit === 9999 ? "不限" : plan.limit} 个案卷。支付通道未接入，此处仅为计量演示。</span>
+    <b>当前版本：${plan.zh}</b>${isPro() ? " · 案卷与条目不限" : ` · 免费可建 ${FREE_CASES} 个案卷、${FREE_ITEMS} 件条目`}<br>
+    <span class="tiny">已用 ${used} / ${isPro() ? "不限" : FREE_CASES} 个案卷 · ${S.items.length} / ${isPro() ? "不限" : FREE_ITEMS} 件条目${isPro() ? "" : "。板块内的条目上限为全 App 累计。"}</span>
   </div>`;
   if (!S.cases.length) {
     html += `<div class="empty"><div class="big">▤</div>还没有案卷。<br>先建一个案子，再进现场清点。</div>`;
@@ -679,7 +755,7 @@ async function viewCases() {
     }
   }
   html += `<div class="grid g2" style="margin-top:8px">
-      <button class="btn pri wide" data-act="newcase" ${over ? "disabled" : ""}>＋ 新建案卷</button>
+      <button class="btn pri wide" ${over ? `data-act="paywall" data-why="cases"` : `data-act="newcase"`}>＋ 新建案卷</button>
       <button class="btn wide" data-act="demo">载入演示案卷</button>
     </div>
     <div class="tiny mut" style="margin-top:10px;text-align:center">数据只存在这台设备的浏览器里，不会上传。</div>`;
@@ -942,7 +1018,7 @@ async function viewSettings() {
   topBar("设置", "本机数据与出报口径");
   tabs("settings");
   const s = S.settings;
-  const plan = PLANS[s.plan] || PLANS.firm;
+  const plan = PLANS[isPro() ? "pro" : "free"] || PLANS.free;
   $("#app").innerHTML = `
   <h2>作业人员</h2>
   <div class="card">
@@ -964,12 +1040,17 @@ async function viewSettings() {
     <button class="btn pri wide" style="margin-top:12px" data-act="savefirm">保存机构信息</button>
   </div>
 
-  <h2>方案与计量</h2>
+  <h2>版本与购买</h2>
   <div class="card">
-    <label class="f"><span class="lb">当前方案（支付未接入，仅供计量）</span>
-      <select id="s_plan">${Object.keys(PLANS).map(k => `<option value="${k}" ${s.plan === k ? "selected" : ""}>${PLANS[k].zh} · ${PLANS[k].price}</option>`).join("")}</select></label>
-    <div class="kv"><span class="k">已用案卷</span><span class="v">${S.cases.length} / ${plan.limit === 9999 ? "不限" : plan.limit}</span></div>
-    <button class="btn wide" style="margin-top:10px" data-act="saveplan">保存方案</button>
+    <div class="kv"><span class="k">当前版本</span><span class="v">${isPro() ? "专业版（已买断）" : "免费版"}</span></div>
+    <div class="kv"><span class="k">案卷</span><span class="v">${S.cases.length} / ${isPro() ? "不限" : FREE_CASES}</span></div>
+    <div class="kv"><span class="k">条目（全 App 累计）</span><span class="v">${S.items.length} / ${isPro() ? "不限" : FREE_ITEMS}</span></div>
+    ${isPro()
+      ? `<div class="alert ok tiny" style="margin-top:10px">已解锁：案卷与条目都不再限制。</div>`
+      : `<div class="alert info tiny" style="margin-top:10px">免费版可建 ${FREE_CASES} 个案卷、${FREE_ITEMS} 件条目；${esc(Store.price)} 一次买断即全部解锁。</div>
+         <button class="btn pri wide" style="margin-top:10px" data-act="buypro">升级到专业版 ${esc(Store.price)}</button>`}
+    <button class="btn wide" style="margin-top:8px" data-act="restore">恢复购买</button>
+    <div class="tiny mut" style="margin-top:8px">一次买断，含 1.x 全部更新。换设备后用同一 Apple ID 点「恢复购买」找回解锁状态。</div>
   </div>
 
   <h2>行情数据源（接真实 API）</h2>
@@ -1247,6 +1328,7 @@ document.addEventListener("click", async e => {
   if (act === "additem") {
     const cid = el.dataset.cid, zid = el.dataset.zid;
     const it = newItem(cid, zid);
+    if (!it) return;
     await saveNow();
     go("#/item/" + it.id);
     return;
@@ -1315,7 +1397,10 @@ document.addEventListener("click", async e => {
   }
   if (act === "logo") { $("#logoIn").value = ""; $("#logoIn").click(); return; }
   if (act === "clearlogo") { S.settings.firm.logo = ""; await saveNow(); render(); return; }
-  if (act === "saveplan") { S.settings.plan = $("#s_plan").value; await saveNow(); toast("已保存"); render(); return; }
+  if (act === "saveplan") { S.settings.plan = isPro() ? "pro" : "free"; await saveNow(); toast("已保存"); render(); return; }
+  if (act === "buypro") { await buyPro(); return; }
+  if (act === "restore") { await restorePro(); return; }
+  if (act === "paywall") { openPaywall(el.dataset.why || "cases"); return; }
   if (act === "saveprice") {
     S.settings.price.provider = $("#s_provider").value;
     S.settings.price.key = $("#s_pkey").value.trim();
@@ -1387,8 +1472,7 @@ async function saveCaseForm(cid, id) {
   if (!data.no) return toast("案号必填");
   let c = cid ? getCase(cid) : null;
   if (!c) {
-    const plan = PLANS[S.settings.plan] || PLANS.firm;
-    if (S.cases.length >= plan.limit) return toast("已达当前方案案卷上限");
+    if (!isPro() && S.cases.length >= FREE_CASES) { openPaywall("cases"); return; }
     c = { id: id, status: "intake", createdAt: Date.now(), zones: [], notes: "" };
     S.cases.push(c);
   }
@@ -1420,6 +1504,7 @@ async function saveZoneForm(cid) {
 
 /* ---------- 条目 ---------- */
 function newItem(cid, zid, photoId) {
+  if (!isPro() && S.items.length >= FREE_ITEMS) { openPaywall("items"); return null; }
   const z = getZone(cid, zid);
   const it = {
     id: uid("it"), caseId: cid, zoneId: zid, code: nextCode(cid, zid),
@@ -1493,6 +1578,7 @@ $("#fileIn").addEventListener("change", async e => {
       for (const f of files) {
         const pid = await addPhoto(f, ctxInfo);
         const it = newItem(cid, zid, pid);
+        if (!it) { await dbDelPh(pid); delete photoCache[pid]; break; }
         it.operator = S.settings.operator || "";
       }
       await saveNow();
@@ -1575,6 +1661,7 @@ async function commitSplit() {
     c.width = Math.max(1, Math.round(r.w * k)); c.height = Math.max(1, Math.round(r.h * k));
     c.getContext("2d").drawImage(sp.img, r.x * k, r.y * k, r.w * k, r.h * k, 0, 0, c.width, c.height);
     const ni = newItem(sp.caseId, sp.zoneId, sp.photoId);
+    if (!ni) break;
     ni.crop = { x: Math.round(r.x * k), y: Math.round(r.y * k), w: c.width, h: c.height };
     ni.thumb = c.toDataURL("image/jpeg", 0.75);
     ni.desc = ""; n++;
@@ -1597,6 +1684,7 @@ function startVoice(cid, zid) {
     const txt = ev.results[0][0].transcript || "";
     const room = getZone(cid, zid);
     const it = newItem(cid, zid);
+    if (!it) return;
     it.desc = txt;
     const m = txt.match(/(\d+)\s*(个|件|把|张|台|只|套|对)/);
     if (m) it.qty = Math.max(1, parseInt(m[1], 10));
@@ -1882,6 +1970,7 @@ function importCSV() {
           c.zones.push(z);
         }
         const it = newItem(c.id, z.id);
+        if (!it) break;
         if (iNo >= 0 && row[iNo]) it.code = String(row[iNo]).trim();
         it.desc = String(row[iDesc] || "").trim();
         if (iBrand >= 0) it.brand = String(row[iBrand] || "").trim();
@@ -1941,6 +2030,7 @@ async function seedDemo() {
   ];
   demo.forEach(d => {
     const it = newItem(cid, d.z.id);
+    if (!it) return;
     it.desc = d.desc; it.brand = d.brand || ""; it.material = d.material || ""; it.era = d.era || "";
     it.qty = d.qty; it.fmv = d.fmv; it.rcv = d.rcv; it.acv = Math.round(d.fmv * 0.6);
     it.conf = d.conf; it.operator = c.operator;
@@ -1960,11 +2050,14 @@ async function seedDemo() {
     if (!S.settings) S.settings = blankState().settings;
     if (!S.settings.firm) S.settings.firm = blankState().settings.firm;
     if (!S.settings.price) S.settings.price = blankState().settings.price;
+    if (!S.settings.plus) S.settings.plus = { unlocked: S.settings.plan === "pro", ts: null };
+    if (S.settings.plan !== "pro") S.settings.plan = "free";
     if (!S.settings.price.dtoken) {
       S.settings.price.dtoken = "XwlbwWhkowaikMXGoNwjXvRvGorEXKUbqRfaIVPZ";
       if (S.settings.price.provider === "none") S.settings.price.provider = "discogs";
-      await dbSetKV("state", S);
+      await dbPutKV("state", S);
     }
+    await storeInit();
     getGeo();
     render();
   } catch (e) {

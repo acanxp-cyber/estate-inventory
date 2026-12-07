@@ -58,6 +58,13 @@ jobs:
           npx cap add ios
           npx cap sync ios
 
+      - name: Add local StoreKit 2 plugin
+        run: |
+          set -e
+          cat ios-shell/native/StorePlugin.swift >> ios-shell/ios/App/App/AppDelegate.swift
+          python3 ios-shell/native/patch_native.py
+          grep -c "StorePlugin" ios-shell/ios/App/App/AppDelegate.swift
+
       - name: Raise deployment target to iOS 15
         working-directory: ios-shell/ios/App
         run: |
